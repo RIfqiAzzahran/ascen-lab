@@ -466,7 +466,7 @@ export const contact = {
   whatsappLabel: "+62 821 9616 6720",
   // Contact person kedua — hanya tampil di daftar link section Kontak.
   whatsapp2: "628134065567",
-  whatsapp2Label: "+62 813 4065 567",
+  whatsapp2Label: "+62 877 1666 3695",
   // Tanpa "https://", mis. "github.com/ascenlabs". Kosong → link disembunyikan.
   github: "",
   linkedin: "",
