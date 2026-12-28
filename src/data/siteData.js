@@ -277,7 +277,7 @@ export const work = [
     category: "Web Application",
     year: "2025",
     description:
-      "Website profil dan katalog digital untuk menampilkan produk, informasi usaha, serta memudahkan calon pelanggan terhubung langsung.",
+      "Toko online Ataya Shop dengan payment gateway, manajemen karyawan, dan manajemen inventaris.",
     tags: ["Laravel", "Livewire", "MySQL", "AWS"],
     image: "work/ataya.webp",
     github: "",
