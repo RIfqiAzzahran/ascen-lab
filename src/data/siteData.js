@@ -376,43 +376,29 @@ export const pricing = {
       "Ataya Shop",
     ],
   },
-  plans: [
-    {
-      id: "landing",
-      name: "Landing Page",
-      price: "Rp2 jt",
-      priceNote: "sekali bayar",
-      description:
-        "Halaman yang bekerja sebagai sales 24 jam untuk memperkenalkan bisnis Anda dan mengubah pengunjung jadi calon pelanggan.",
-      features: [
-        "Desain custom, bukan template pasaran",
-        "Responsif di HP, tablet, dan desktop",
-        "Tombol WhatsApp & form kontak siap pakai",
-        "SEO dasar supaya mudah ditemukan di Google",
-        "Bantuan setup domain & hosting",
-        "Selesai dalam 1–2 minggu",
-      ],
-      cta: "Pesan landing page",
-      featured: true,
-      badge: "Harga pasti",
-    },
-    {
-      id: "custom",
-      name: "Custom Web App",
-      price: "Custom",
-      priceNote: "sesuai kebutuhan",
-      description:
-        "Sistem yang dibangun khusus untuk alur kerja bisnis Anda seperti dashboard, manajemen data, sampai aplikasi untuk pelanggan.",
-      features: [
-        "Analisis kebutuhan & ruang lingkup bersama",
-        "Desain UI/UX dan prototipe sebelum coding",
-        "Frontend, backend, dan database dari nol",
-        "Dashboard admin & manajemen pengguna",
-        "Deployment ke server produksi",
-        "Dukungan & pemeliharaan setelah rilis",
-      ],
-      cta: "Konsultasi gratis",
-    },
+  // Pilihan di panel "Pilih kebutuhan". Harga sengaja tidak ditampilkan:
+  // pilihan pengunjung dikirim lewat WhatsApp, lalu tim membalas penawaran.
+  projectTypes: [
+    "Landing Page",
+    "Company Profile",
+    "Toko Online",
+    "Web App Custom",
+    "Belum yakin",
+  ],
+  features: [
+    "Kelola konten sendiri (CMS)",
+    "Katalog produk / menu",
+    "Booking & reservasi",
+    "Pembayaran online",
+    "Login & akun pengguna",
+    "Dashboard admin",
+    "Laporan & grafik data",
+    "Integrasi API / sistem lain",
+  ],
+  included: [
+    "Desain custom, bukan template",
+    "Responsif di HP, tablet, dan desktop",
+    "Bantuan deployment sampai online",
   ],
 };
 
@@ -429,14 +415,14 @@ export const faq = [
       "Landing page biasanya selesai dalam 1–2 minggu. Web app custom rata-rata 4–8 minggu, tergantung jumlah fitur dan kesiapan materi dari Anda. Jadwal pastinya kami sepakati bersama di tahap discovery.",
   },
   {
-    question: "Apa saja yang sudah termasuk dalam paket Landing Page Rp2 jt?",
+    question: "Apa saja yang sudah termasuk dalam pembuatan landing page?",
     answer:
       "Desain custom, tampilan responsif di semua perangkat, tombol WhatsApp dan form kontak, SEO dasar, serta bantuan setup domain dan hosting. Biaya sewa domain dan hosting dibayar terpisah ke penyedianya.",
   },
   {
-    question: "Bagaimana cara menentukan harga Custom Web App?",
+    question: "Berapa biaya pembuatan website?",
     answer:
-      "Harga dihitung dari ruang lingkup: jumlah halaman, fitur, integrasi, dan kompleksitas data. Setelah konsultasi gratis, kami kirimkan rincian fitur dan estimasi biaya tertulis sebelum pengerjaan dimulai — tanpa biaya tersembunyi.",
+      "Tergantung fitur yang Anda inginkan. Harga dihitung dari ruang lingkup: jumlah halaman, fitur, integrasi, dan kompleksitas data, jadi Anda hanya membayar yang dibutuhkan. Setelah konsultasi gratis, kami kirimkan rincian fitur dan estimasi biaya tertulis sebelum pengerjaan dimulai — tanpa biaya tersembunyi.",
   },
   {
     question: "Bagaimana sistem pembayarannya?",
