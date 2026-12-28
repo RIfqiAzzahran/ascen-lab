@@ -65,8 +65,8 @@ export const services = [
     id: "01",
     title: "Web Application",
     description:
-      "Aplikasi web yang cepat dan responsif. Kami membangunnya dengan React dan Next.js.",
-    tags: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vite"],
+      "Aplikasi web yang cepat dan responsif. Kami membangunnya dengan React, Next.js, atau Laravel Livewire.",
+    tags: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Livewire", "Vite"],
   },
   {
     id: "02",
@@ -94,7 +94,7 @@ export const services = [
     title: "Infrastructure",
     description:
       "Setup server, pipeline deployment, dan monitoring setelah rilis.",
-    tags: ["Docker", "CI/CD", "Vercel", "Linux", "Git"],
+    tags: ["Docker", "CI/CD", "AWS", "Vercel", "Linux", "Git"],
   },
 ];
 
@@ -172,7 +172,7 @@ export const work = [
     caseStudy: {
       scope: "Desain UI, frontend, backend, dashboard HR",
       challenge:
-        "Absensi, jadwal shift, dan pengajuan cuti yang dicatat terpisah membuat tim HR harus mencocokkan data satu per satu setiap kali menyusun rekap dan menghitung gaji.",
+        "Sistem ini dipakai oleh satu orang HR di setiap perusahaan yang ia pegang. Sebelumnya absensi, jadwal shift, dan pengajuan cuti dicatat terpisah, jadi ia harus mencocokkan data satu per satu setiap kali menyusun rekap dan menghitung gaji.",
       solution: [
         "Absensi karyawan dengan penanda lokasi GPS palsu dan rekap otomatis.",
         "Pengaturan shift kerja karyawan.",
@@ -218,7 +218,7 @@ export const work = [
     year: "2025",
     description:
       "Pusat informasi dan layanan akademik untuk mahasiswa jurusan Statistika.",
-    tags: ["React", "Go", "PostgreSQL"],
+    tags: ["React", "Laravel", "MySQL"],
     image: "work/himastat.webp",
     github: "",
     live: "",
@@ -278,7 +278,7 @@ export const work = [
     year: "2025",
     description:
       "Website profil dan katalog digital untuk menampilkan produk, informasi usaha, serta memudahkan calon pelanggan terhubung langsung.",
-    tags: ["React", "Go", "PostgreSQL"],
+    tags: ["Laravel", "Livewire", "MySQL", "AWS"],
     image: "work/ataya.webp",
     github: "",
     live: "",
@@ -382,13 +382,12 @@ export const process = [
 
 export const pricing = {
   trust: {
-    value: "10+",
+    // Jumlah dan nama klien diambil dari clients.logos supaya selalu sama.
+    value: String(clients.logos.length),
     label: "perusahaan & organisasi",
-    headline:
-      "Lebih dari 10 perusahaan dan organisasi sudah memakai jasa kami.",
+    headline: `${clients.logos.length} perusahaan dan organisasi sudah memakai jasa kami.`,
     description:
       "Klien kami antara lain dealer mobil, kafe, toko online, dan organisasi kampus.",
-    // Daftar nama di bawahnya diambil dari clients.logos supaya selalu sama.
   },
   title: "Custom Web & System Development",
   scope:
