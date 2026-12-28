@@ -102,12 +102,14 @@ export default function CaseStudy({ project, onClose }) {
               ["Klien", cs.client],
               ["Durasi", cs.duration],
               ["Lingkup", cs.scope],
-            ].map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
+            ]
+              .filter(([, value]) => value)
+              .map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
           </dl>
 
           <h3 style={headingStyle}>Tantangan</h3>
@@ -151,28 +153,32 @@ export default function CaseStudy({ project, onClose }) {
             ))}
           </ul>
 
-          <h3 style={headingStyle}>Hasil</h3>
-          <div className="case-results">
-            {cs.results.map((r) => (
-              <div key={r.label}>
-                <span
-                  style={{
-                    display: "block",
-                    fontSize: "28px",
-                    fontWeight: 500,
-                    letterSpacing: "-0.04em",
-                    color: colors.text,
-                    marginBottom: "4px",
-                  }}
-                >
-                  {r.value}
-                </span>
-                <span style={{ fontSize: "12px", color: colors.textMuted }}>
-                  {r.label}
-                </span>
+          {cs.results?.length > 0 && (
+            <>
+              <h3 style={headingStyle}>Hasil</h3>
+              <div className="case-results">
+                {cs.results.map((r) => (
+                  <div key={r.label}>
+                    <span
+                      style={{
+                        display: "block",
+                        fontSize: "28px",
+                        fontWeight: 500,
+                        letterSpacing: "-0.04em",
+                        color: colors.text,
+                        marginBottom: "4px",
+                      }}
+                    >
+                      {r.value}
+                    </span>
+                    <span style={{ fontSize: "12px", color: colors.textMuted }}>
+                      {r.label}
+                    </span>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </>
+          )}
 
           <div
             style={{

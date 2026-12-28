@@ -83,7 +83,7 @@ export default function Contact() {
   return (
     <section id="contact" style={section} data-reveal-stagger>
       <p style={sectionLabel}>08 / Kontak</p>
-      <h2 style={sectionTitle}>Punya sesuatu untuk dibangun?</h2>
+      <h2 style={sectionTitle}>Diskusikan proyek Anda</h2>
 
       <div
         data-reveal-stagger
@@ -105,8 +105,8 @@ export default function Contact() {
               maxWidth: "400px",
             }}
           >
-            Ceritakan idenya — sekasar apa pun bentuknya. Kami balas dalam 1×24
-            jam dengan pertanyaan lanjutan atau ajakan ngobrol singkat.
+            Ceritakan ide Anda, walau masih kasar. Kami balas dalam 1×24 jam
+            dengan pertanyaan lanjutan atau ajakan ngobrol singkat.
           </p>
 
           <div
@@ -252,8 +252,8 @@ export default function Contact() {
               lineHeight: 1.7,
             }}
           >
-            Tombol di atas membuka aplikasi email / WhatsApp Anda dengan pesan
-            yang sudah terisi — tinggal tekan kirim.
+            Tombol di atas membuka email atau WhatsApp dengan pesan yang sudah
+            terisi. Anda tinggal menekan kirim.
           </p>
         </form>
       </div>

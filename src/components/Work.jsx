@@ -20,8 +20,7 @@ export default function Work() {
         <p style={sectionLabel}>03 / Karya</p>
         <h2 style={sectionTitle}>Proyek terpilih</h2>
         <p style={sectionIntro}>
-          Sebagian kecil dari apa yang sudah kami rilis. Setiap proyek dikerjakan
-          end-to-end, dari desain sampai produksi.
+          Beberapa proyek yang sudah kami kerjakan dari desain sampai produksi.
         </p>
 
         <div

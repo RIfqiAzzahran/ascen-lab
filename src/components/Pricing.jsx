@@ -1,4 +1,5 @@
-import { pricing, contact, brand } from "../data/siteData";
+import { useState } from "react";
+import { pricing, clients, contact, brand } from "../data/siteData";
 import {
   colors,
   mono,
@@ -8,21 +9,82 @@ import {
   sectionIntro,
 } from "../theme";
 
-const whatsappLink = (planName) =>
-  `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
-    `Halo ${brand.name}, saya tertarik dengan paket ${planName}. Boleh diskusi lebih lanjut?`
-  )}`;
+// Pesan WhatsApp berisi pilihan pengunjung; yang kosong tidak ikut ditulis.
+const whatsappLink = (type, features) => {
+  const text = [
+    `Halo ${brand.name}, saya ingin menjadwalkan diskusi dan minta estimasi proyek.`,
+    type && `Jenis: ${type}`,
+    features.length > 0 && `Fitur:\n${features.map((f) => `- ${f}`).join("\n")}`,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+
+  return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
+};
+
+const summaryLabel = {
+  fontFamily: mono,
+  fontSize: "10px",
+  letterSpacing: "0.12em",
+  textTransform: "uppercase",
+  color: colors.textMuted,
+  marginBottom: "8px",
+};
+
+const CheckList = ({ items }) => (
+  <ul
+    style={{
+      listStyle: "none",
+      display: "flex",
+      flexDirection: "column",
+      gap: "8px",
+    }}
+  >
+    {items.map((item) => (
+      <li
+        key={item}
+        style={{
+          display: "flex",
+          gap: "10px",
+          fontSize: "13px",
+          color: colors.textMuted,
+          lineHeight: 1.6,
+        }}
+      >
+        <span
+          aria-hidden="true"
+          style={{ color: colors.accent, flexShrink: 0 }}
+        >
+          ✓
+        </span>
+        {item}
+      </li>
+    ))}
+  </ul>
+);
 
 export default function Pricing() {
-  const { trust, plans } = pricing;
+  const { trust, title, scope, projectTypes, features, included, terms } =
+    pricing;
+  const [type, setType] = useState("");
+  const [selected, setSelected] = useState([]);
+
+  // Disaring dari `features` supaya urutannya tetap, apa pun urutan kliknya.
+  const toggleFeature = (feature) =>
+    setSelected((current) =>
+      features.filter((f) =>
+        f === feature ? !current.includes(f) : current.includes(f)
+      )
+    );
 
   return (
     <section id="pricing" style={section} data-reveal-stagger>
       <p style={sectionLabel}>06 / Harga</p>
-      <h2 style={sectionTitle}>Investasi yang jelas sejak awal</h2>
+      <h2 style={sectionTitle}>Harga mengikuti fitur yang Anda butuhkan</h2>
       <p style={sectionIntro}>
-        Tanpa biaya tersembunyi. Pilih paket landing page dengan harga pasti,
-        atau ceritakan kebutuhan Anda untuk web app yang dibangun khusus.
+        Setiap proyek dikerjakan berdasarkan ruang lingkup kebutuhan bisnis
+        Anda. Ceritakan targetnya, lalu kami susun estimasi biaya dan waktu
+        secara tertulis.
       </p>
 
       {/* Bukti kepercayaan */}
@@ -88,9 +150,9 @@ export default function Pricing() {
             {trust.description}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-            {trust.clients.map((client) => (
+            {clients.logos.map(({ name }) => (
               <span
-                key={client}
+                key={name}
                 style={{
                   fontFamily: mono,
                   fontSize: "11px",
@@ -101,176 +163,166 @@ export default function Pricing() {
                   color: colors.textMuted,
                 }}
               >
-                {client}
+                {name}
               </span>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Paket */}
-      <div
-        data-reveal-stagger
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-          gap: "14px",
-        }}
-      >
-        {plans.map((plan) => (
-          <div
-            key={plan.id}
-            className={plan.featured ? "plan-card featured" : "plan-card"}
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              background: colors.surface,
-              borderRadius: "14px",
-              padding: "1.75rem",
-            }}
-          >
-            <div
+      {/* Pilih kebutuhan → minta penawaran */}
+      <div className="quote-panel">
+        <div className="quote-options">
+          <div>
+            <h3
               style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: "12px",
-                marginBottom: "14px",
+                fontSize: "18px",
+                fontWeight: 500,
+                letterSpacing: "-0.02em",
+                color: colors.text,
+                marginBottom: "8px",
               }}
             >
-              <h3
-                className="plan-name"
-                style={{
-                  fontSize: "16px",
-                  fontWeight: 500,
-                  letterSpacing: "-0.01em",
-                }}
-              >
-                {plan.name}
-              </h3>
-              {plan.badge && (
-                <span
-                  style={{
-                    fontFamily: mono,
-                    fontSize: "10px",
-                    letterSpacing: "0.1em",
-                    textTransform: "uppercase",
-                    padding: "4px 8px",
-                    color: colors.accent,
-                    background: colors.accentSoft,
-                    borderRadius: "100px",
-                  }}
-                >
-                  {plan.badge}
-                </span>
-              )}
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                alignItems: "baseline",
-                gap: "8px",
-                marginBottom: "14px",
-              }}
-            >
-              <span
-                className="plan-price"
-                style={{
-                  fontSize: "36px",
-                  fontWeight: 500,
-                  letterSpacing: "-0.04em",
-                  lineHeight: 1,
-                }}
-              >
-                {plan.price}
-              </span>
-              <span
-                style={{
-                  fontFamily: mono,
-                  fontSize: "11px",
-                  color: colors.textDim,
-                }}
-              >
-                / {plan.priceNote}
-              </span>
-            </div>
-
+              {title}
+            </h3>
             <p
               style={{
                 fontSize: "13px",
                 color: colors.textMuted,
                 lineHeight: 1.75,
-                marginBottom: "20px",
               }}
             >
-              {plan.description}
+              {scope}
             </p>
-
-            <ul
-              style={{
-                listStyle: "none",
-                display: "flex",
-                flexDirection: "column",
-                gap: "10px",
-                paddingTop: "18px",
-                borderTop: `1px solid ${colors.border}`,
-                marginBottom: "24px",
-                flex: 1,
-              }}
-            >
-              {plan.features.map((feature) => (
-                <li
-                  key={feature}
-                  style={{
-                    display: "flex",
-                    gap: "10px",
-                    fontSize: "13px",
-                    color: colors.textMuted,
-                    lineHeight: 1.6,
-                  }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{ color: colors.accent, flexShrink: 0 }}
-                  >
-                    ✓
-                  </span>
-                  {feature}
-                </li>
-              ))}
-            </ul>
-
-            <a
-              href={whatsappLink(plan.name)}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: "block",
-                textAlign: "center",
-                padding: "11px 20px",
-                fontSize: "13px",
-                fontWeight: 500,
-                textDecoration: "none",
-                borderRadius: "8px",
-                background: plan.featured ? colors.text : "transparent",
-                color: plan.featured ? colors.bg : colors.text,
-                border: plan.featured ? "none" : `1px solid ${colors.border}`,
-                transition: "opacity 0.15s, border-color 0.2s",
-              }}
-              onMouseOver={(e) => {
-                if (plan.featured) e.currentTarget.style.opacity = "0.85";
-                else e.currentTarget.style.borderColor = colors.accent;
-              }}
-              onMouseOut={(e) => {
-                if (plan.featured) e.currentTarget.style.opacity = "1";
-                else e.currentTarget.style.borderColor = colors.border;
-              }}
-            >
-              {plan.cta} →
-            </a>
           </div>
-        ))}
+
+          <fieldset className="quote-group">
+            <legend>Apa yang ingin Anda buat?</legend>
+            <div className="quote-chips">
+              {projectTypes.map((item) => (
+                <label key={item} className="quote-chip">
+                  <input
+                    type="radio"
+                    name="project-type"
+                    checked={type === item}
+                    onChange={() => setType(item)}
+                  />
+                  {item}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset className="quote-group">
+            <legend>Fitur apa saja yang diinginkan?</legend>
+            <div className="quote-chips">
+              {features.map((item) => (
+                <label key={item} className="quote-chip">
+                  <input
+                    type="checkbox"
+                    checked={selected.includes(item)}
+                    onChange={() => toggleFeature(item)}
+                  />
+                  {item}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div
+            style={{
+              paddingTop: "1.5rem",
+              borderTop: `1px solid ${colors.border}`,
+            }}
+          >
+            <p
+              style={{
+                fontSize: "14px",
+                fontWeight: 500,
+                letterSpacing: "-0.01em",
+                color: colors.text,
+                marginBottom: "12px",
+              }}
+            >
+              Sudah termasuk di setiap proyek
+            </p>
+            <CheckList items={included} />
+          </div>
+        </div>
+
+        <div className="quote-summary">
+          <p style={summaryLabel}>Harga</p>
+          <p
+            style={{
+              fontSize: "28px",
+              fontWeight: 500,
+              letterSpacing: "-0.03em",
+              lineHeight: 1.15,
+              color: colors.text,
+              marginBottom: "10px",
+            }}
+          >
+            Mengikuti fitur
+          </p>
+          <p
+            style={{
+              fontSize: "13px",
+              color: colors.textMuted,
+              lineHeight: 1.75,
+              marginBottom: "16px",
+            }}
+          >
+            Kami menghitung biayanya dari jenis proyek dan fitur yang Anda
+            pilih.
+          </p>
+          <CheckList items={terms} />
+
+          <div aria-live="polite" style={{ margin: "24px 0" }}>
+            <p style={summaryLabel}>Pilihan Anda</p>
+            <p
+              style={{
+                fontSize: "14px",
+                fontWeight: 500,
+                color: colors.text,
+                lineHeight: 1.6,
+              }}
+            >
+              {type || "Jenis belum dipilih"}
+            </p>
+            <p
+              style={{
+                fontSize: "13px",
+                color: colors.textMuted,
+                lineHeight: 1.7,
+              }}
+            >
+              {selected.length > 0
+                ? `${selected.length} fitur: ${selected.join(", ")}`
+                : "Belum ada fitur yang dipilih"}
+            </p>
+          </div>
+
+          <a
+            href={whatsappLink(type, selected)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="quote-cta"
+          >
+            Jadwalkan Diskusi & Estimasi →
+          </a>
+          <p
+            style={{
+              fontSize: "12px",
+              color: colors.textMuted,
+              lineHeight: 1.6,
+              textAlign: "center",
+              marginTop: "10px",
+            }}
+          >
+            Diskusi awal gratis untuk memetakan ruang lingkup kebutuhan dan
+            estimasi biaya tertulis.
+          </p>
+        </div>
       </div>
     </section>
   );

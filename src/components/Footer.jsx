@@ -22,6 +22,11 @@ export default function Footer() {
 
         <div style={{ display: "flex", gap: "1.5rem" }}>
           {[
+            contact.instagram && {
+              href: `https://${contact.instagram}`,
+              label: "Instagram",
+              external: true,
+            },
             contact.github && {
               href: `https://${contact.github}`,
               label: "GitHub",

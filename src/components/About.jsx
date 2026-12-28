@@ -21,7 +21,7 @@ export default function About() {
   return (
     <section id="about" style={section} data-reveal-stagger>
       <p style={sectionLabel}>01 / Studio</p>
-      <h2 style={sectionTitle}>Tim kecil, keputusan yang jelas</h2>
+      <h2 style={sectionTitle}>Tim kecil di Makassar</h2>
 
       <div
         data-reveal-stagger

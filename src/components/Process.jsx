@@ -14,8 +14,8 @@ export default function Process() {
       <p style={sectionLabel}>05 / Proses</p>
       <h2 style={sectionTitle}>Cara kami bekerja</h2>
       <p style={sectionIntro}>
-        Empat tahap yang sama untuk setiap proyek — supaya Anda selalu tahu
-        posisi pekerjaan ada di mana.
+        Kami memakai empat tahap yang sama di setiap proyek, jadi Anda tahu
+        pekerjaannya sudah sampai mana.
       </p>
 
       <div

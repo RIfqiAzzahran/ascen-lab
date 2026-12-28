@@ -1,9 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Domain website saat sudah online — GANTI dengan domain yang sebenarnya.
+// Domain website saat sudah online.
 // Bisa juga diatur lewat env saat build: SITE_URL=https://domain.com npm run build
-const SITE_URL = (process.env.SITE_URL || "https://ascenlabs.site").replace(
+const SITE_URL = (process.env.SITE_URL || "https://www.ascenlab.site").replace(
   /\/$/,
   ""
 );

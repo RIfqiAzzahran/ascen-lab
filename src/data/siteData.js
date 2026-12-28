@@ -10,13 +10,13 @@ export const brand = {
 
 export const about = {
   paragraphs: [
-    "ASCEN LABS adalah studio produk digital berbasis di Makassar. Tim yang kecil membuat setiap keputusan desain dan teknis tetap punya alasan yang jelas.",
-    "Fokus kami sederhana: produk yang cepat, rapi di balik layar, dan enak dipakai. Kami terlibat dari riset ringan dan wireframe, sampai deployment dan pemeliharaan setelahnya.",
-    "Setiap proyek dikerjakan langsung oleh orang yang menulis kodenya tanpa lapisan perantara, tanpa laporan status yang tidak perlu.",
+    "ASCEN LABS adalah studio produk digital di Makassar. Tim kami kecil, jadi Anda bicara langsung dengan orang yang mendesain dan menulis kodenya.",
+    "Kami mengerjakan proyek dari riset dan wireframe sampai deployment, lalu membantu pemeliharaannya setelah rilis.",
+    "Selama pengerjaan, kami menunjukkan demo secara berkala supaya Anda bisa memberi masukan sebelum proyek selesai.",
   ],
   stats: [
     { label: "Berdiri sejak", value: "2023" },
-    { label: "Rata-rata rilis", value: "4–8 minggu" },
+    { label: "Rata-rata rilis", value: "4-8 minggu" },
     { label: "Basis", value: "Makassar, ID" },
   ],
 };
@@ -65,29 +65,36 @@ export const services = [
     id: "01",
     title: "Web Application",
     description:
-      "Aplikasi web modern yang responsif dan cepat, dibangun di atas React dan Next.js.",
-    tags: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vite"],
+      "Aplikasi web yang cepat dan responsif. Kami membangunnya dengan React, Next.js, atau Laravel Livewire.",
+    tags: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Livewire", "Vite"],
   },
   {
     id: "02",
-    title: "Backend & API",
+    title: "Mobile App",
     description:
-      "REST API yang rapi, aman, dan terdokumentasi, lengkap dengan model data yang matang.",
-    tags: ["Node.js", "Express", "Laravel", "PostgreSQL", "REST API"],
+      "Aplikasi Android dengan React Native, sampai terbit di Google Play.",
+    tags: ["React Native", "Expo", "Firebase", "NativeWind"],
   },
   {
     id: "03",
-    title: "Product Design",
+    title: "Backend & API",
     description:
-      "Wireframe, prototipe, dan design system yang siap langsung diterjemahkan ke kode.",
-    tags: ["Figma", "Prototyping", "Design System", "Wireframe"],
+      "REST API yang aman dan terdokumentasi, termasuk rancangan database-nya.",
+    tags: ["Laravel", "Go", "Node.js", "Express", "PostgreSQL", "MySQL", "REST API"],
   },
   {
     id: "04",
+    title: "Product Design",
+    description:
+      "Wireframe, prototipe, dan design system yang siap dipakai developer.",
+    tags: ["Figma", "Prototyping", "Design System", "Wireframe"],
+  },
+  {
+    id: "05",
     title: "Infrastructure",
     description:
-      "Pipeline deployment, monitoring, dan setup server supaya rilis jadi urusan rutin.",
-    tags: ["Docker", "CI/CD", "Vercel", "Linux", "Git"],
+      "Setup server, pipeline deployment, dan monitoring setelah rilis.",
+    tags: ["Docker", "CI/CD", "AWS", "Vercel", "Linux", "Git"],
   },
 ];
 
@@ -109,7 +116,8 @@ export const services = [
  *   caseStudy: { ... },               // opsional — muncul tombol "Lihat studi kasus"
  * }
  *
- * caseStudy (lihat contoh di proyek Geely):
+ * caseStudy (lihat contoh di proyek Geely). client, duration, dan results
+ * boleh dikosongkan:
  *   client, duration, scope  → ringkasan singkat di bagian atas
  *   challenge                → masalah klien sebelum proyek, 1 paragraf
  *   solution                 → daftar poin apa yang kami bangun
@@ -124,7 +132,7 @@ export const work = [
     category: "Company Profile & Lead Tracking",
     year: "2026",
     description:
-      "Website Geely Makassar dirancang sebagai digital showroom yang tidak hanya memberikan informasi produk, tetapi juga menjadi kanal pemasaran, lead generation, sales conversion, dan aftersales.",
+      "Showroom digital Geely Makassar untuk menampilkan informasi produk, mengumpulkan leads, mendukung penjualan, dan melayani aftersales.",
     tags: ["React", "Laravel", "MySQL"],
     image: "work/geely.webp",
     github: "",
@@ -154,11 +162,25 @@ export const work = [
     category: "Web Application",
     year: "2026",
     description:
-      "Sebuah sistem atau perangkat lunak berbasis digital yang digunakan oleh divisi Human Resources (HR) untuk mengelola data karyawan, administrasi, dan berbagai proses sumber daya manusia secara terpusat.",
-    tags: ["Laravel", "MySQL", "React"],
+      "Sistem HRIS internal untuk absensi pegawai, manajemen shift dan cuti, hingga rekap laporan karyawan dalam satu dashboard terpusat.",
+    tags: ["React", "Laravel", "MySQL"],
     image: "work/hris.webp",
     github: "",
     live: "",
+    // Modul diambil dari tampilan aplikasi. Tambahkan client, duration, dan
+    // results kalau datanya sudah ada; bagian yang kosong tidak ditampilkan.
+    caseStudy: {
+      scope: "Desain UI, frontend, backend, dashboard HR",
+      challenge:
+        "Sistem ini dipakai oleh satu orang HR di setiap perusahaan yang ia pegang. Sebelumnya absensi, jadwal shift, dan pengajuan cuti dicatat terpisah, jadi ia harus mencocokkan data satu per satu setiap kali menyusun rekap dan menghitung gaji.",
+      solution: [
+        "Absensi karyawan dengan penanda lokasi GPS palsu dan rekap otomatis.",
+        "Pengaturan shift kerja karyawan.",
+        "Pengajuan cuti dan izin dari akun karyawan, dengan persetujuan HR di sistem.",
+        "Payroll dan slip gaji yang bisa dibuka langsung oleh karyawan.",
+        "Dashboard berisi jumlah tenaga kerja, kehadiran hari ini, kontrak yang akan berakhir, dan biaya kompensasi.",
+      ],
+    },
   },
   {
     name: "Sobat Edukasi",
@@ -195,8 +217,8 @@ export const work = [
     category: "Web Application",
     year: "2025",
     description:
-      "Pusat informasi digital dan layanan akademik bagi seluruh mahasiswa jurusan Statistika..",
-    tags: ["React", "Go", "PostgreSQL"],
+      "Pusat informasi dan layanan akademik untuk mahasiswa jurusan Statistika.",
+    tags: ["React", "Laravel", "MySQL"],
     image: "work/himastat.webp",
     github: "",
     live: "",
@@ -236,7 +258,7 @@ export const work = [
       duration: "2 minggu",
       scope: "Desain UI, frontend, menu digital",
       challenge:
-        "Menu dan harga hanya tersedia di papan kasir dan unggahan Instagram yang cepat tenggelam. Pelanggan sering menanyakan hal yang sama lewat DM — menu terbaru, jam buka, dan lokasi — sementara pemilik kesulitan memperbarui menu saat harga atau stok berubah.",
+        "Menu dan harga hanya tersedia di papan kasir dan unggahan Instagram yang cepat tenggelam. Pelanggan sering menanyakan menu terbaru, jam buka, dan lokasi lewat DM, sementara pemilik kesulitan memperbarui menu saat harga atau stok berubah.",
       solution: [
         "Menu digital lengkap dengan foto, harga, dan kategori minuman & makanan.",
         "QR code di meja yang langsung membuka menu dari HP pelanggan.",
@@ -255,8 +277,8 @@ export const work = [
     category: "Web Application",
     year: "2025",
     description:
-      "Sebagai media digital untuk menyampaikan informasi, menyediakan layanan, atau melakukan transaksi bisnis secara online.",
-    tags: ["React", "Go", "PostgreSQL"],
+      "Toko online Ataya Shop dengan payment gateway, manajemen karyawan, dan manajemen inventaris.",
+    tags: ["Laravel", "Livewire", "MySQL", "AWS"],
     image: "work/ataya.webp",
     github: "",
     live: "",
@@ -267,7 +289,7 @@ export const work = [
     year: "2026",
     description:
       "Aplikasi streaming drama pendek dengan pemutar video per episode, langganan VIP, sistem Koin Emas dan Perak, program referral, serta notifikasi film terbaru. Terintegrasi dengan pembayaran Google Play dan iklan AdMob.",
-    tags: ["React Native", "Expo", "Typescript", "Nativewind", "Firebase"],
+    tags: ["React Native", "Expo", "TypeScript", "NativeWind", "Firebase"],
     image: "work/Rahabox.webp",
     github: "",
     live: "https://play.google.com/store/apps/details?id=com.rahabox.mobile",
@@ -319,8 +341,6 @@ export const clients = {
     {
       quote:
         "Pelanggan tinggal scan QR di meja untuk lihat menu, dan kami bisa ganti harga sendiri kapan saja. DM yang tanya menu jadi jauh berkurang.",
-      name: "Nama Klien",
-      role: "Owner",
       company: "Kupliq Cafe",
       logo: "Logo/kupliq.webp",
     },
@@ -344,75 +364,62 @@ export const process = [
     step: "02",
     title: "Design",
     description:
-      "Wireframe dan prototipe supaya arah produk terlihat sebelum satu baris kode ditulis.",
+      "Kami membuat wireframe dan prototipe supaya Anda bisa menilai arahnya sebelum coding dimulai.",
   },
   {
     step: "03",
     title: "Build",
     description:
-      "Pengerjaan bertahap dengan demo berkala, jadi tidak ada kejutan di akhir.",
+      "Kami mengerjakan proyek secara bertahap dan menunjukkan demonya secara berkala.",
   },
   {
     step: "04",
     title: "Launch",
     description:
-      "Rilis ke produksi, pemantauan, dan dukungan lanjutan setelah produk berjalan.",
+      "Kami merilis ke produksi, memantau hasilnya, dan menyediakan dukungan lanjutan.",
   },
 ];
 
 export const pricing = {
   trust: {
-    value: "10+",
+    // Jumlah dan nama klien diambil dari clients.logos supaya selalu sama.
+    value: String(clients.logos.length),
     label: "perusahaan & organisasi",
-    headline:
-      "Dipercaya lebih dari 10 perusahaan untuk membangun wajah digitalnya.",
+    headline: `${clients.logos.length} perusahaan dan organisasi sudah memakai jasa kami.`,
     description:
-      "Dari dealer otomotif, kafe, toko online, sampai organisasi kampus mereka memilih kami karena hasilnya rapi, tepat waktu, dan bisa langsung dipakai untuk menghasilkan.",
-    clients: [
-      "Geely Makassar",
-      "Sobat Edukasi",
-      "HIMASTAT",
-      "Kupliq Cafe",
-      "Ataya Shop",
-    ],
+      "Klien kami antara lain dealer mobil, kafe, toko online, dan organisasi kampus.",
   },
-  plans: [
-    {
-      id: "landing",
-      name: "Landing Page",
-      price: "Rp2 jt",
-      priceNote: "sekali bayar",
-      description:
-        "Halaman yang bekerja sebagai sales 24 jam untuk memperkenalkan bisnis Anda dan mengubah pengunjung jadi calon pelanggan.",
-      features: [
-        "Desain custom, bukan template pasaran",
-        "Responsif di HP, tablet, dan desktop",
-        "Tombol WhatsApp & form kontak siap pakai",
-        "SEO dasar supaya mudah ditemukan di Google",
-        "Bantuan setup domain & hosting",
-        "Selesai dalam 1–2 minggu",
-      ],
-      cta: "Pesan landing page",
-      featured: true,
-      badge: "Harga pasti",
-    },
-    {
-      id: "custom",
-      name: "Custom Web App",
-      price: "Custom",
-      priceNote: "sesuai kebutuhan",
-      description:
-        "Sistem yang dibangun khusus untuk alur kerja bisnis Anda seperti dashboard, manajemen data, sampai aplikasi untuk pelanggan.",
-      features: [
-        "Analisis kebutuhan & ruang lingkup bersama",
-        "Desain UI/UX dan prototipe sebelum coding",
-        "Frontend, backend, dan database dari nol",
-        "Dashboard admin & manajemen pengguna",
-        "Deployment ke server produksi",
-        "Dukungan & pemeliharaan setelah rilis",
-      ],
-      cta: "Konsultasi gratis",
-    },
+  title: "Custom Web & System Development",
+  scope:
+    "Aplikasi web internal, HRIS, sistem ujian CAT/CBT, digital showroom dan lead tracking, serta company profile dan landing page custom.",
+  // Pilihan di panel "Pilih kebutuhan". Harga sengaja tidak ditampilkan:
+  // pilihan pengunjung dikirim lewat WhatsApp, lalu tim membalas penawaran.
+  projectTypes: [
+    "Landing Page",
+    "Company Profile",
+    "Toko Online",
+    "Web App Custom",
+    "Aplikasi Mobile",
+    "Belum yakin",
+  ],
+  features: [
+    "Kelola konten sendiri (CMS)",
+    "Katalog produk / menu",
+    "Booking & reservasi",
+    "Pembayaran online",
+    "Login & akun pengguna",
+    "Dashboard admin",
+    "Laporan & grafik data",
+    "Integrasi API / sistem lain",
+  ],
+  included: [
+    "Desain custom, bukan template",
+    "Responsif di HP, tablet, dan desktop",
+    "Bantuan deployment sampai online",
+  ],
+  terms: [
+    "Estimasi biaya tertulis sesuai ruang lingkup",
+    "Pembayaran bertahap dengan DP di awal",
   ],
 };
 
@@ -426,17 +433,18 @@ export const faq = [
   {
     question: "Berapa lama proses pembuatan website?",
     answer:
-      "Landing page biasanya selesai dalam 1–2 minggu. Web app custom rata-rata 4–8 minggu, tergantung jumlah fitur dan kesiapan materi dari Anda. Jadwal pastinya kami sepakati bersama di tahap discovery.",
+      "Website profil atau landing page custom biasanya selesai dalam 1 sampai 2 minggu. Web app custom rata-rata 4 sampai 8 minggu, tergantung jumlah fitur dan kesiapan materi dari Anda. Jadwal pastinya kita sepakati di tahap discovery.",
   },
   {
-    question: "Apa saja yang sudah termasuk dalam paket Landing Page Rp2 jt?",
+    question:
+      "Apakah ASCEN LABS juga mengerjakan landing page atau company profile?",
     answer:
-      "Desain custom, tampilan responsif di semua perangkat, tombol WhatsApp dan form kontak, SEO dasar, serta bantuan setup domain dan hosting. Biaya sewa domain dan hosting dibayar terpisah ke penyedianya.",
+      "Ya. Kami mengerjakan landing page dan company profile sebagai proyek custom, bukan dari template. Ruang lingkup, desain, dan estimasi biayanya kami sesuaikan dengan kebutuhan branding dan bisnis Anda.",
   },
   {
-    question: "Bagaimana cara menentukan harga Custom Web App?",
+    question: "Berapa biaya pembuatan website?",
     answer:
-      "Harga dihitung dari ruang lingkup: jumlah halaman, fitur, integrasi, dan kompleksitas data. Setelah konsultasi gratis, kami kirimkan rincian fitur dan estimasi biaya tertulis sebelum pengerjaan dimulai — tanpa biaya tersembunyi.",
+      "Tergantung fitur yang Anda inginkan. Kami menghitungnya dari jumlah halaman, fitur, integrasi, dan kompleksitas data. Setelah diskusi awal, kami mengirim rincian fitur dan estimasi biaya tertulis sebelum mulai mengerjakan.",
   },
   {
     question: "Bagaimana sistem pembayarannya?",
@@ -446,7 +454,7 @@ export const faq = [
   {
     question: "Apakah saya bisa minta revisi?",
     answer:
-      "Bisa. Kami menunjukkan desain dan demo secara berkala, jadi masukan Anda masuk sejak awal, bukan di akhir. Revisi selama masih dalam ruang lingkup yang disepakati sudah termasuk dalam harga.",
+      "Bisa. Kami menunjukkan desain dan demo secara berkala supaya Anda bisa memberi masukan sejak awal. Harga sudah termasuk revisi selama masih dalam ruang lingkup yang disepakati.",
   },
   {
     question: "Saya belum punya desain atau konten, apakah tetap bisa?",
@@ -462,12 +470,15 @@ export const faq = [
 
 export const contact = {
   email: "ascen.labs@gmail.com",
-  whatsapp: "6282196166720",
-  whatsappLabel: "+62 821 9616 6720",
+  // Dipakai oleh semua tombol & link WhatsApp di website.
+  whatsapp: "6287716663695",
+  whatsappLabel: "+62 877 1666 3695",
   // Contact person kedua — hanya tampil di daftar link section Kontak.
-  whatsapp2: "628134065567",
-  whatsapp2Label: "+62 877 1666 3695",
-  // Tanpa "https://", mis. "github.com/ascenlabs". Kosong → link disembunyikan.
+  // Kosong → link disembunyikan.
+  whatsapp2: "",
+  whatsapp2Label: "",
+  // Tanpa "https://", mis. "instagram.com/ascenlabs". Kosong → link disembunyikan.
+  instagram: "",
   github: "",
   linkedin: "",
 };
