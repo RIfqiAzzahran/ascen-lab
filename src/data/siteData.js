@@ -10,13 +10,13 @@ export const brand = {
 
 export const about = {
   paragraphs: [
-    "ASCEN LABS adalah studio produk digital berbasis di Makassar. Tim yang kecil membuat setiap keputusan desain dan teknis tetap punya alasan yang jelas.",
-    "Fokus kami sederhana: produk yang cepat, rapi di balik layar, dan enak dipakai. Kami terlibat dari riset ringan dan wireframe, sampai deployment dan pemeliharaan setelahnya.",
-    "Setiap proyek dikerjakan langsung oleh orang yang menulis kodenya tanpa lapisan perantara, tanpa laporan status yang tidak perlu.",
+    "ASCEN LABS adalah studio produk digital di Makassar. Tim kami kecil, jadi Anda bicara langsung dengan orang yang mendesain dan menulis kodenya.",
+    "Kami mengerjakan proyek dari riset dan wireframe sampai deployment, lalu membantu pemeliharaannya setelah rilis.",
+    "Selama pengerjaan, kami menunjukkan demo secara berkala supaya Anda bisa memberi masukan sebelum proyek selesai.",
   ],
   stats: [
     { label: "Berdiri sejak", value: "2023" },
-    { label: "Rata-rata rilis", value: "4–8 minggu" },
+    { label: "Rata-rata rilis", value: "4-8 minggu" },
     { label: "Basis", value: "Makassar, ID" },
   ],
 };
@@ -65,28 +65,28 @@ export const services = [
     id: "01",
     title: "Web Application",
     description:
-      "Aplikasi web modern yang responsif dan cepat, dibangun di atas React dan Next.js.",
+      "Aplikasi web yang cepat dan responsif. Kami membangunnya dengan React dan Next.js.",
     tags: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vite"],
   },
   {
     id: "02",
     title: "Backend & API",
     description:
-      "REST API yang rapi, aman, dan terdokumentasi, lengkap dengan model data yang matang.",
+      "REST API yang aman dan terdokumentasi, termasuk rancangan database-nya.",
     tags: ["Node.js", "Express", "Laravel", "PostgreSQL", "REST API"],
   },
   {
     id: "03",
     title: "Product Design",
     description:
-      "Wireframe, prototipe, dan design system yang siap langsung diterjemahkan ke kode.",
+      "Wireframe, prototipe, dan design system yang siap dipakai developer.",
     tags: ["Figma", "Prototyping", "Design System", "Wireframe"],
   },
   {
     id: "04",
     title: "Infrastructure",
     description:
-      "Pipeline deployment, monitoring, dan setup server supaya rilis jadi urusan rutin.",
+      "Setup server, pipeline deployment, dan monitoring setelah rilis.",
     tags: ["Docker", "CI/CD", "Vercel", "Linux", "Git"],
   },
 ];
@@ -124,7 +124,7 @@ export const work = [
     category: "Company Profile & Lead Tracking",
     year: "2026",
     description:
-      "Website Geely Makassar dirancang sebagai digital showroom yang tidak hanya memberikan informasi produk, tetapi juga menjadi kanal pemasaran, lead generation, sales conversion, dan aftersales.",
+      "Showroom digital Geely Makassar untuk menampilkan informasi produk, mengumpulkan leads, mendukung penjualan, dan melayani aftersales.",
     tags: ["React", "Laravel", "MySQL"],
     image: "work/geely.webp",
     github: "",
@@ -154,7 +154,7 @@ export const work = [
     category: "Web Application",
     year: "2026",
     description:
-      "Sebuah sistem atau perangkat lunak berbasis digital yang digunakan oleh divisi Human Resources (HR) untuk mengelola data karyawan, administrasi, dan berbagai proses sumber daya manusia secara terpusat.",
+      "Sistem untuk divisi HR yang mengelola data karyawan, administrasi, dan proses SDM di satu tempat.",
     tags: ["Laravel", "MySQL", "React"],
     image: "work/hris.webp",
     github: "",
@@ -195,7 +195,7 @@ export const work = [
     category: "Web Application",
     year: "2025",
     description:
-      "Pusat informasi digital dan layanan akademik bagi seluruh mahasiswa jurusan Statistika..",
+      "Pusat informasi dan layanan akademik untuk mahasiswa jurusan Statistika.",
     tags: ["React", "Go", "PostgreSQL"],
     image: "work/himastat.webp",
     github: "",
@@ -236,7 +236,7 @@ export const work = [
       duration: "2 minggu",
       scope: "Desain UI, frontend, menu digital",
       challenge:
-        "Menu dan harga hanya tersedia di papan kasir dan unggahan Instagram yang cepat tenggelam. Pelanggan sering menanyakan hal yang sama lewat DM — menu terbaru, jam buka, dan lokasi — sementara pemilik kesulitan memperbarui menu saat harga atau stok berubah.",
+        "Menu dan harga hanya tersedia di papan kasir dan unggahan Instagram yang cepat tenggelam. Pelanggan sering menanyakan menu terbaru, jam buka, dan lokasi lewat DM, sementara pemilik kesulitan memperbarui menu saat harga atau stok berubah.",
       solution: [
         "Menu digital lengkap dengan foto, harga, dan kategori minuman & makanan.",
         "QR code di meja yang langsung membuka menu dari HP pelanggan.",
@@ -255,7 +255,7 @@ export const work = [
     category: "Web Application",
     year: "2025",
     description:
-      "Sebagai media digital untuk menyampaikan informasi, menyediakan layanan, atau melakukan transaksi bisnis secara online.",
+      "Toko online Ataya Shop untuk menyampaikan informasi, melayani pelanggan, dan menerima transaksi.",
     tags: ["React", "Go", "PostgreSQL"],
     image: "work/ataya.webp",
     github: "",
@@ -344,19 +344,19 @@ export const process = [
     step: "02",
     title: "Design",
     description:
-      "Wireframe dan prototipe supaya arah produk terlihat sebelum satu baris kode ditulis.",
+      "Kami membuat wireframe dan prototipe supaya Anda bisa menilai arahnya sebelum coding dimulai.",
   },
   {
     step: "03",
     title: "Build",
     description:
-      "Pengerjaan bertahap dengan demo berkala, jadi tidak ada kejutan di akhir.",
+      "Kami mengerjakan proyek secara bertahap dan menunjukkan demonya secara berkala.",
   },
   {
     step: "04",
     title: "Launch",
     description:
-      "Rilis ke produksi, pemantauan, dan dukungan lanjutan setelah produk berjalan.",
+      "Kami merilis ke produksi, memantau hasilnya, dan menyediakan dukungan lanjutan.",
   },
 ];
 
@@ -365,9 +365,9 @@ export const pricing = {
     value: "10+",
     label: "perusahaan & organisasi",
     headline:
-      "Dipercaya lebih dari 10 perusahaan untuk membangun wajah digitalnya.",
+      "Lebih dari 10 perusahaan dan organisasi sudah memakai jasa kami.",
     description:
-      "Dari dealer otomotif, kafe, toko online, sampai organisasi kampus mereka memilih kami karena hasilnya rapi, tepat waktu, dan bisa langsung dipakai untuk menghasilkan.",
+      "Klien kami antara lain dealer mobil, kafe, toko online, dan organisasi kampus.",
     clients: [
       "Geely Makassar",
       "Sobat Edukasi",
@@ -412,12 +412,12 @@ export const faq = [
   {
     question: "Berapa lama proses pembuatan website?",
     answer:
-      "Landing page biasanya selesai dalam 1–2 minggu. Web app custom rata-rata 4–8 minggu, tergantung jumlah fitur dan kesiapan materi dari Anda. Jadwal pastinya kami sepakati bersama di tahap discovery.",
+      "Landing page biasanya selesai dalam 1 sampai 2 minggu. Web app custom rata-rata 4 sampai 8 minggu, tergantung jumlah fitur dan kesiapan materi dari Anda. Jadwal pastinya kita sepakati di tahap discovery.",
   },
   {
     question: "Berapa biaya pembuatan website?",
     answer:
-      "Tergantung fitur yang Anda inginkan. Harga dihitung dari ruang lingkup: jumlah halaman, fitur, integrasi, dan kompleksitas data, jadi Anda hanya membayar yang dibutuhkan. Setelah konsultasi gratis, kami kirimkan rincian fitur dan estimasi biaya tertulis sebelum pengerjaan dimulai — tanpa biaya tersembunyi.",
+      "Tergantung fitur yang Anda inginkan. Kami menghitungnya dari jumlah halaman, fitur, integrasi, dan kompleksitas data. Setelah konsultasi gratis, kami mengirim rincian fitur dan estimasi biaya tertulis sebelum mulai mengerjakan.",
   },
   {
     question: "Bagaimana sistem pembayarannya?",
@@ -427,7 +427,7 @@ export const faq = [
   {
     question: "Apakah saya bisa minta revisi?",
     answer:
-      "Bisa. Kami menunjukkan desain dan demo secara berkala, jadi masukan Anda masuk sejak awal, bukan di akhir. Revisi selama masih dalam ruang lingkup yang disepakati sudah termasuk dalam harga.",
+      "Bisa. Kami menunjukkan desain dan demo secara berkala supaya Anda bisa memberi masukan sejak awal. Harga sudah termasuk revisi selama masih dalam ruang lingkup yang disepakati.",
   },
   {
     question: "Saya belum punya desain atau konten, apakah tetap bisa?",

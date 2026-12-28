@@ -50,8 +50,8 @@ export default function Pricing() {
       <p style={sectionLabel}>06 / Harga</p>
       <h2 style={sectionTitle}>Harga mengikuti fitur yang Anda butuhkan</h2>
       <p style={sectionIntro}>
-        Setiap proyek berbeda, jadi biayanya dihitung dari fitur yang dipilih.
-        Tandai kebutuhan Anda, lalu kami kirimkan estimasinya.
+        Pilih jenis website dan fitur yang Anda inginkan, lalu kirim ke kami
+        lewat WhatsApp. Kami balas dengan estimasi biayanya.
       </p>
 
       {/* Bukti kepercayaan */}
@@ -244,8 +244,8 @@ export default function Pricing() {
               marginBottom: "24px",
             }}
           >
-            Makin sederhana kebutuhannya, makin ringan biayanya. Anda menerima
-            estimasi tertulis sebelum pengerjaan dimulai.
+            Kami menghitungnya dari fitur yang Anda pilih dan mengirim estimasi
+            tertulis sebelum mulai mengerjakan.
           </p>
 
           <div aria-live="polite" style={{ marginBottom: "24px" }}>

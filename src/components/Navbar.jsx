@@ -93,7 +93,7 @@ export default function Navbar() {
           cursor: "pointer",
           fontFamily: "inherit",
         }}
-        aria-label="ASCEN LABS — kembali ke atas"
+        aria-label="ASCEN LABS, kembali ke atas"
       >
         <Logo />
       </button>

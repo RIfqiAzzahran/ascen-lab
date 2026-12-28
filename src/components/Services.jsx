@@ -14,8 +14,8 @@ export default function Services() {
       <p style={sectionLabel}>02 / Layanan</p>
       <h2 style={sectionTitle}>Yang kami kerjakan</h2>
       <p style={sectionIntro}>
-        Empat bidang yang kami tangani sendiri dari awal sampai rilis — bisa
-        diambil satu-satu, atau sekaligus sebagai satu produk utuh.
+        Kami menangani empat bidang ini sendiri. Anda bisa mengambil salah
+        satunya atau menggabungkan semuanya dalam satu proyek.
       </p>
 
       <div
