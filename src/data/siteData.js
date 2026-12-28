@@ -66,35 +66,35 @@ export const services = [
     title: "Web Application",
     description:
       "Aplikasi web yang cepat dan responsif. Kami membangunnya dengan React, Next.js, atau Laravel Livewire.",
-    tags: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Livewire", "Vite"],
+    tags: ["Company profile", "Toko online", "Sistem internal"],
   },
   {
     id: "02",
     title: "Mobile App",
     description:
       "Aplikasi Android dengan React Native, sampai terbit di Google Play.",
-    tags: ["React Native", "Expo", "Firebase", "NativeWind"],
+    tags: ["Aplikasi Android", "Rilis ke Google Play"],
   },
   {
     id: "03",
     title: "Backend & API",
     description:
       "REST API yang aman dan terdokumentasi, termasuk rancangan database-nya.",
-    tags: ["Laravel", "Go", "Node.js", "Express", "PostgreSQL", "MySQL", "REST API"],
+    tags: ["Database", "Integrasi sistem", "Dokumentasi API"],
   },
   {
     id: "04",
     title: "Product Design",
     description:
       "Wireframe, prototipe, dan design system yang siap dipakai developer.",
-    tags: ["Figma", "Prototyping", "Design System", "Wireframe"],
+    tags: ["Wireframe", "Prototipe", "Design system"],
   },
   {
     id: "05",
     title: "Infrastructure",
     description:
       "Setup server, pipeline deployment, dan monitoring setelah rilis.",
-    tags: ["Docker", "CI/CD", "AWS", "Vercel", "Linux", "Git"],
+    tags: ["Setup server", "Deployment", "Monitoring"],
   },
 ];
 
