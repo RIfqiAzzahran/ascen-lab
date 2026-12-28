@@ -415,11 +415,6 @@ export const faq = [
       "Landing page biasanya selesai dalam 1–2 minggu. Web app custom rata-rata 4–8 minggu, tergantung jumlah fitur dan kesiapan materi dari Anda. Jadwal pastinya kami sepakati bersama di tahap discovery.",
   },
   {
-    question: "Apa saja yang sudah termasuk dalam pembuatan landing page?",
-    answer:
-      "Desain custom, tampilan responsif di semua perangkat, tombol WhatsApp dan form kontak, SEO dasar, serta bantuan setup domain dan hosting. Biaya sewa domain dan hosting dibayar terpisah ke penyedianya.",
-  },
-  {
     question: "Berapa biaya pembuatan website?",
     answer:
       "Tergantung fitur yang Anda inginkan. Harga dihitung dari ruang lingkup: jumlah halaman, fitur, integrasi, dan kompleksitas data, jadi Anda hanya membayar yang dibutuhkan. Setelah konsultasi gratis, kami kirimkan rincian fitur dan estimasi biaya tertulis sebelum pengerjaan dimulai — tanpa biaya tersembunyi.",
