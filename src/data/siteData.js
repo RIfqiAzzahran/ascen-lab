@@ -70,20 +70,27 @@ export const services = [
   },
   {
     id: "02",
-    title: "Backend & API",
+    title: "Mobile App",
     description:
-      "REST API yang aman dan terdokumentasi, termasuk rancangan database-nya.",
-    tags: ["Node.js", "Express", "Laravel", "PostgreSQL", "REST API"],
+      "Aplikasi Android dengan React Native, sampai terbit di Google Play.",
+    tags: ["React Native", "Expo", "Firebase", "NativeWind"],
   },
   {
     id: "03",
+    title: "Backend & API",
+    description:
+      "REST API yang aman dan terdokumentasi, termasuk rancangan database-nya.",
+    tags: ["Laravel", "Go", "Node.js", "Express", "PostgreSQL", "MySQL", "REST API"],
+  },
+  {
+    id: "04",
     title: "Product Design",
     description:
       "Wireframe, prototipe, dan design system yang siap dipakai developer.",
     tags: ["Figma", "Prototyping", "Design System", "Wireframe"],
   },
   {
-    id: "04",
+    id: "05",
     title: "Infrastructure",
     description:
       "Setup server, pipeline deployment, dan monitoring setelah rilis.",
@@ -109,7 +116,8 @@ export const services = [
  *   caseStudy: { ... },               // opsional — muncul tombol "Lihat studi kasus"
  * }
  *
- * caseStudy (lihat contoh di proyek Geely):
+ * caseStudy (lihat contoh di proyek Geely). client, duration, dan results
+ * boleh dikosongkan:
  *   client, duration, scope  → ringkasan singkat di bagian atas
  *   challenge                → masalah klien sebelum proyek, 1 paragraf
  *   solution                 → daftar poin apa yang kami bangun
@@ -154,11 +162,25 @@ export const work = [
     category: "Web Application",
     year: "2026",
     description:
-      "Sistem untuk divisi HR yang mengelola data karyawan, administrasi, dan proses SDM di satu tempat.",
-    tags: ["Laravel", "MySQL", "React"],
+      "Sistem HRIS internal untuk absensi pegawai, manajemen shift dan cuti, hingga rekap laporan karyawan dalam satu dashboard terpusat.",
+    tags: ["React", "Laravel", "MySQL"],
     image: "work/hris.webp",
     github: "",
     live: "",
+    // Modul diambil dari tampilan aplikasi. Tambahkan client, duration, dan
+    // results kalau datanya sudah ada; bagian yang kosong tidak ditampilkan.
+    caseStudy: {
+      scope: "Desain UI, frontend, backend, dashboard HR",
+      challenge:
+        "Absensi, jadwal shift, dan pengajuan cuti yang dicatat terpisah membuat tim HR harus mencocokkan data satu per satu setiap kali menyusun rekap dan menghitung gaji.",
+      solution: [
+        "Absensi karyawan dengan penanda lokasi GPS palsu dan rekap otomatis.",
+        "Pengaturan shift kerja karyawan.",
+        "Pengajuan cuti dan izin dari akun karyawan, dengan persetujuan HR di sistem.",
+        "Payroll dan slip gaji yang bisa dibuka langsung oleh karyawan.",
+        "Dashboard berisi jumlah tenaga kerja, kehadiran hari ini, kontrak yang akan berakhir, dan biaya kompensasi.",
+      ],
+    },
   },
   {
     name: "Sobat Edukasi",
@@ -255,7 +277,7 @@ export const work = [
     category: "Web Application",
     year: "2025",
     description:
-      "Toko online Ataya Shop untuk menyampaikan informasi, melayani pelanggan, dan menerima transaksi.",
+      "Website profil dan katalog digital untuk menampilkan produk, informasi usaha, serta memudahkan calon pelanggan terhubung langsung.",
     tags: ["React", "Go", "PostgreSQL"],
     image: "work/ataya.webp",
     github: "",
@@ -267,7 +289,7 @@ export const work = [
     year: "2026",
     description:
       "Aplikasi streaming drama pendek dengan pemutar video per episode, langganan VIP, sistem Koin Emas dan Perak, program referral, serta notifikasi film terbaru. Terintegrasi dengan pembayaran Google Play dan iklan AdMob.",
-    tags: ["React Native", "Expo", "Typescript", "Nativewind", "Firebase"],
+    tags: ["React Native", "Expo", "TypeScript", "NativeWind", "Firebase"],
     image: "work/Rahabox.webp",
     github: "",
     live: "https://play.google.com/store/apps/details?id=com.rahabox.mobile",
@@ -319,8 +341,6 @@ export const clients = {
     {
       quote:
         "Pelanggan tinggal scan QR di meja untuk lihat menu, dan kami bisa ganti harga sendiri kapan saja. DM yang tanya menu jadi jauh berkurang.",
-      name: "Nama Klien",
-      role: "Owner",
       company: "Kupliq Cafe",
       logo: "Logo/kupliq.webp",
     },
@@ -368,14 +388,11 @@ export const pricing = {
       "Lebih dari 10 perusahaan dan organisasi sudah memakai jasa kami.",
     description:
       "Klien kami antara lain dealer mobil, kafe, toko online, dan organisasi kampus.",
-    clients: [
-      "Geely Makassar",
-      "Sobat Edukasi",
-      "HIMASTAT",
-      "Kupliq Cafe",
-      "Ataya Shop",
-    ],
+    // Daftar nama di bawahnya diambil dari clients.logos supaya selalu sama.
   },
+  title: "Custom Web & System Development",
+  scope:
+    "Aplikasi web internal, HRIS, sistem ujian CAT/CBT, digital showroom dan lead tracking, serta company profile dan landing page custom.",
   // Pilihan di panel "Pilih kebutuhan". Harga sengaja tidak ditampilkan:
   // pilihan pengunjung dikirim lewat WhatsApp, lalu tim membalas penawaran.
   projectTypes: [
@@ -383,6 +400,7 @@ export const pricing = {
     "Company Profile",
     "Toko Online",
     "Web App Custom",
+    "Aplikasi Mobile",
     "Belum yakin",
   ],
   features: [
@@ -400,6 +418,10 @@ export const pricing = {
     "Responsif di HP, tablet, dan desktop",
     "Bantuan deployment sampai online",
   ],
+  terms: [
+    "Estimasi biaya tertulis sesuai ruang lingkup",
+    "Pembayaran bertahap dengan DP di awal",
+  ],
 };
 
 /*
@@ -412,12 +434,18 @@ export const faq = [
   {
     question: "Berapa lama proses pembuatan website?",
     answer:
-      "Landing page biasanya selesai dalam 1 sampai 2 minggu. Web app custom rata-rata 4 sampai 8 minggu, tergantung jumlah fitur dan kesiapan materi dari Anda. Jadwal pastinya kita sepakati di tahap discovery.",
+      "Website profil atau landing page custom biasanya selesai dalam 1 sampai 2 minggu. Web app custom rata-rata 4 sampai 8 minggu, tergantung jumlah fitur dan kesiapan materi dari Anda. Jadwal pastinya kita sepakati di tahap discovery.",
+  },
+  {
+    question:
+      "Apakah ASCEN LABS juga mengerjakan landing page atau company profile?",
+    answer:
+      "Ya. Kami mengerjakan landing page dan company profile sebagai proyek custom, bukan dari template. Ruang lingkup, desain, dan estimasi biayanya kami sesuaikan dengan kebutuhan branding dan bisnis Anda.",
   },
   {
     question: "Berapa biaya pembuatan website?",
     answer:
-      "Tergantung fitur yang Anda inginkan. Kami menghitungnya dari jumlah halaman, fitur, integrasi, dan kompleksitas data. Setelah konsultasi gratis, kami mengirim rincian fitur dan estimasi biaya tertulis sebelum mulai mengerjakan.",
+      "Tergantung fitur yang Anda inginkan. Kami menghitungnya dari jumlah halaman, fitur, integrasi, dan kompleksitas data. Setelah diskusi awal, kami mengirim rincian fitur dan estimasi biaya tertulis sebelum mulai mengerjakan.",
   },
   {
     question: "Bagaimana sistem pembayarannya?",
@@ -450,7 +478,8 @@ export const contact = {
   // Kosong → link disembunyikan.
   whatsapp2: "",
   whatsapp2Label: "",
-  // Tanpa "https://", mis. "github.com/ascenlabs". Kosong → link disembunyikan.
+  // Tanpa "https://", mis. "instagram.com/ascenlabs". Kosong → link disembunyikan.
+  instagram: "",
   github: "",
   linkedin: "",
 };

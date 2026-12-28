@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { pricing, contact, brand } from "../data/siteData";
+import { pricing, clients, contact, brand } from "../data/siteData";
 import {
   colors,
   mono,
@@ -12,10 +12,9 @@ import {
 // Pesan WhatsApp berisi pilihan pengunjung; yang kosong tidak ikut ditulis.
 const whatsappLink = (type, features) => {
   const text = [
-    `Halo ${brand.name}, saya ingin minta penawaran pembuatan website.`,
+    `Halo ${brand.name}, saya ingin menjadwalkan diskusi dan minta estimasi proyek.`,
     type && `Jenis: ${type}`,
     features.length > 0 && `Fitur:\n${features.map((f) => `- ${f}`).join("\n")}`,
-    "Boleh diskusi lebih lanjut?",
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -32,8 +31,41 @@ const summaryLabel = {
   marginBottom: "8px",
 };
 
+const CheckList = ({ items }) => (
+  <ul
+    style={{
+      listStyle: "none",
+      display: "flex",
+      flexDirection: "column",
+      gap: "8px",
+    }}
+  >
+    {items.map((item) => (
+      <li
+        key={item}
+        style={{
+          display: "flex",
+          gap: "10px",
+          fontSize: "13px",
+          color: colors.textMuted,
+          lineHeight: 1.6,
+        }}
+      >
+        <span
+          aria-hidden="true"
+          style={{ color: colors.accent, flexShrink: 0 }}
+        >
+          ✓
+        </span>
+        {item}
+      </li>
+    ))}
+  </ul>
+);
+
 export default function Pricing() {
-  const { trust, projectTypes, features, included } = pricing;
+  const { trust, title, scope, projectTypes, features, included, terms } =
+    pricing;
   const [type, setType] = useState("");
   const [selected, setSelected] = useState([]);
 
@@ -50,8 +82,9 @@ export default function Pricing() {
       <p style={sectionLabel}>06 / Harga</p>
       <h2 style={sectionTitle}>Harga mengikuti fitur yang Anda butuhkan</h2>
       <p style={sectionIntro}>
-        Pilih jenis website dan fitur yang Anda inginkan, lalu kirim ke kami
-        lewat WhatsApp. Kami balas dengan estimasi biayanya.
+        Setiap proyek dikerjakan berdasarkan ruang lingkup kebutuhan bisnis
+        Anda. Ceritakan targetnya, lalu kami susun estimasi biaya dan waktu
+        secara tertulis.
       </p>
 
       {/* Bukti kepercayaan */}
@@ -117,9 +150,9 @@ export default function Pricing() {
             {trust.description}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-            {trust.clients.map((client) => (
+            {clients.logos.map(({ name }) => (
               <span
-                key={client}
+                key={name}
                 style={{
                   fontFamily: mono,
                   fontSize: "11px",
@@ -130,7 +163,7 @@ export default function Pricing() {
                   color: colors.textMuted,
                 }}
               >
-                {client}
+                {name}
               </span>
             ))}
           </div>
@@ -140,6 +173,29 @@ export default function Pricing() {
       {/* Pilih kebutuhan → minta penawaran */}
       <div className="quote-panel">
         <div className="quote-options">
+          <div>
+            <h3
+              style={{
+                fontSize: "18px",
+                fontWeight: 500,
+                letterSpacing: "-0.02em",
+                color: colors.text,
+                marginBottom: "8px",
+              }}
+            >
+              {title}
+            </h3>
+            <p
+              style={{
+                fontSize: "13px",
+                color: colors.textMuted,
+                lineHeight: 1.75,
+              }}
+            >
+              {scope}
+            </p>
+          </div>
+
           <fieldset className="quote-group">
             <legend>Apa yang ingin Anda buat?</legend>
             <div className="quote-chips">
@@ -190,35 +246,7 @@ export default function Pricing() {
             >
               Sudah termasuk di setiap proyek
             </p>
-            <ul
-              style={{
-                listStyle: "none",
-                display: "flex",
-                flexDirection: "column",
-                gap: "8px",
-              }}
-            >
-              {included.map((item) => (
-                <li
-                  key={item}
-                  style={{
-                    display: "flex",
-                    gap: "10px",
-                    fontSize: "13px",
-                    color: colors.textMuted,
-                    lineHeight: 1.6,
-                  }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{ color: colors.accent, flexShrink: 0 }}
-                  >
-                    ✓
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <CheckList items={included} />
           </div>
         </div>
 
@@ -241,14 +269,15 @@ export default function Pricing() {
               fontSize: "13px",
               color: colors.textMuted,
               lineHeight: 1.75,
-              marginBottom: "24px",
+              marginBottom: "16px",
             }}
           >
-            Kami menghitungnya dari fitur yang Anda pilih dan mengirim estimasi
-            tertulis sebelum mulai mengerjakan.
+            Kami menghitung biayanya dari jenis proyek dan fitur yang Anda
+            pilih.
           </p>
+          <CheckList items={terms} />
 
-          <div aria-live="polite" style={{ marginBottom: "24px" }}>
+          <div aria-live="polite" style={{ margin: "24px 0" }}>
             <p style={summaryLabel}>Pilihan Anda</p>
             <p
               style={{
@@ -279,7 +308,7 @@ export default function Pricing() {
             rel="noopener noreferrer"
             className="quote-cta"
           >
-            Minta penawaran via WhatsApp →
+            Jadwalkan Diskusi & Estimasi →
           </a>
           <p
             style={{
@@ -290,7 +319,8 @@ export default function Pricing() {
               marginTop: "10px",
             }}
           >
-            Konsultasi gratis sebelum mulai.
+            Diskusi awal gratis untuk memetakan ruang lingkup kebutuhan dan
+            estimasi biaya tertulis.
           </p>
         </div>
       </div>

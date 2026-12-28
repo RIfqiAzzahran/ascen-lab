@@ -825,7 +825,12 @@ body {
   padding-left: 6px;
 }
 
-@media (max-width: 720px) {
+/* 880px: batas yang sama dipakai di Navbar.jsx */
+@media (max-width: 880px) {
+  .nav-links {
+    display: none !important;
+  }
+
   .nav-menu-button {
     display: inline-flex;
   }
@@ -1118,10 +1123,6 @@ body {
 }
 
 @media (max-width: 720px) {
-  .nav-links {
-    display: none !important;
-  }
-
   .work-row {
     grid-template-columns: 1fr;
     gap: 1.25rem;

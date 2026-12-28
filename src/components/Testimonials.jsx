@@ -137,21 +137,23 @@ export default function Testimonials() {
                     fontWeight: 500,
                   }}
                 >
-                  {t.name}
+                  {t.name || t.company}
                 </span>
-                <span
-                  style={{
-                    display: "block",
-                    fontFamily: mono,
-                    fontSize: "11px",
-                    color: colors.textDim,
-                    whiteSpace: "nowrap",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                  }}
-                >
-                  {t.company}
-                </span>
+                {t.name && (
+                  <span
+                    style={{
+                      display: "block",
+                      fontFamily: mono,
+                      fontSize: "11px",
+                      color: colors.textDim,
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    {[t.role, t.company].filter(Boolean).join(", ")}
+                  </span>
+                )}
               </span>
             </figcaption>
           </figure>

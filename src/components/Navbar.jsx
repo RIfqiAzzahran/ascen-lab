@@ -3,10 +3,12 @@ import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import { colors, mono } from "../theme";
 
+// Urutannya sama dengan nomor section di halaman (01 Studio s.d. 07 FAQ).
 const LINKS = [
   { id: "about", label: "Studio" },
   { id: "services", label: "Layanan" },
   { id: "work", label: "Karya" },
+  { id: "clients", label: "Klien" },
   { id: "process", label: "Proses" },
   { id: "pricing", label: "Harga" },
   { id: "faq", label: "FAQ" },
@@ -48,7 +50,7 @@ export default function Navbar() {
     if (!menuOpen) return;
 
     const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
-    const onResize = () => window.innerWidth > 720 && setMenuOpen(false);
+    const onResize = () => window.innerWidth > 880 && setMenuOpen(false);
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
