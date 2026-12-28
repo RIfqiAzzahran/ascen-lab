@@ -478,7 +478,8 @@ export const contact = {
   whatsapp2: "",
   whatsapp2Label: "",
   // Tanpa "https://", mis. "instagram.com/ascenlabs". Kosong → link disembunyikan.
-  instagram: "",
+  instagram: "www.instagram.com/ascenlab.site",
+  tiktok: "www.tiktok.com/@ascenlab.site",
   github: "",
   linkedin: "",
 };

@@ -20,11 +20,16 @@ export default function Footer() {
       >
         <Logo size={22} />
 
-        <div style={{ display: "flex", gap: "1.5rem" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem 1.5rem" }}>
           {[
             contact.instagram && {
               href: `https://${contact.instagram}`,
               label: "Instagram",
+              external: true,
+            },
+            contact.tiktok && {
+              href: `https://${contact.tiktok}`,
+              label: "TikTok",
               external: true,
             },
             contact.github && {
