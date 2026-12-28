@@ -65,7 +65,7 @@ export const services = [
     id: "01",
     title: "Web Application",
     description:
-      "Aplikasi web yang cepat dan responsif. Kami membangunnya dengan React, Next.js, atau Laravel Livewire.",
+      "Aplikasi web yang cepat dan responsif. Kami membangunnya dengan React atau Laravel Livewire.",
     tags: ["Company profile", "Toko online", "Sistem internal"],
   },
   {
