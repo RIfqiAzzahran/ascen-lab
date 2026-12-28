@@ -443,11 +443,13 @@ export const faq = [
 
 export const contact = {
   email: "ascen.labs@gmail.com",
-  whatsapp: "6282196166720",
-  whatsappLabel: "+62 821 9616 6720",
+  // Dipakai oleh semua tombol & link WhatsApp di website.
+  whatsapp: "6287716663695",
+  whatsappLabel: "+62 877 1666 3695",
   // Contact person kedua — hanya tampil di daftar link section Kontak.
-  whatsapp2: "6287716663695",
-  whatsapp2Label: "+62 877 1666 3695",
+  // Kosong → link disembunyikan.
+  whatsapp2: "",
+  whatsapp2Label: "",
   // Tanpa "https://", mis. "github.com/ascenlabs". Kosong → link disembunyikan.
   github: "",
   linkedin: "",
