@@ -1,19 +1,24 @@
-import { lang, t } from "../i18n";
+import { lang, rememberLang, t } from "../i18n";
 import { mono } from "../theme";
 
 /**
  * Pindah bahasa lewat link biasa ke "/" atau "/en/". `section` ikut dikirim
  * sebagai hash supaya pengunjung tetap di bagian yang sedang dibaca
- * (ditangani di App.jsx).
+ * (ditangani di App.jsx). Pilihannya diingat supaya tidak dialihkan lagi
+ * berdasarkan IP (lihat vercel.json).
  */
 export default function LanguageSwitch({ section }) {
   const label = t("Switch to English", "Ganti ke bahasa Indonesia");
+  const target = t("en", "id");
+  const remember = () => rememberLang(target);
 
   return (
     <a
       href={t("/en/", "/") + (section ? `#${section}` : "")}
-      hrefLang={t("en", "id")}
-      lang={t("en", "id")}
+      onClick={remember}
+      onAuxClick={remember}
+      hrefLang={target}
+      lang={target}
       aria-label={label}
       title={label}
       className="lang-switch"

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "cookie", "key": "lang", "value": "en" }],
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": { "neq": "ID" }
+        }
+      ],
+      "missing": [
+        { "type": "cookie", "key": "lang" },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|[Cc]rawler|[Ss]pider|Google-InspectionTool|GoogleOther|facebookexternalhit|meta-externalagent|WhatsApp).*"
+        }
+      ],
+      "destination": "/en/",
+      "permanent": false
+    }
+  ]
+}
