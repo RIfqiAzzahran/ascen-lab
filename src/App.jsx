@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -26,6 +27,16 @@ const divider = (
 
 export default function App() {
   useReveal();
+
+  // Setelah ganti bahasa, kembali ke section yang tadi dibaca (lihat
+  // LanguageSwitch). Hash dihapus supaya refresh tidak melompat ke sana lagi.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    const { pathname, search } = window.location;
+    window.history.replaceState(null, "", pathname + search);
+  }, []);
 
   return (
     <div style={{ background: colors.bg, minHeight: "100vh" }}>

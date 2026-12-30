@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { t } from "../i18n";
 import { colors, mono } from "../theme";
 
 const initialsOf = (name) =>
@@ -39,7 +40,10 @@ export default function Thumbnail({ src, name }) {
           backgroundImage: `repeating-linear-gradient(45deg, ${colors.border} 0 1px, transparent 1px 10px)`,
         }}
         role="img"
-        aria-label={`Pratinjau ${name} belum tersedia`}
+        aria-label={t(
+          `Pratinjau ${name} belum tersedia`,
+          `Preview of ${name} not available yet`
+        )}
       >
         <span
           style={{
@@ -60,7 +64,7 @@ export default function Thumbnail({ src, name }) {
             color: colors.textDim,
           }}
         >
-          Pratinjau segera
+          {t("Pratinjau segera", "Preview coming soon")}
         </span>
       </div>
     );
@@ -70,7 +74,7 @@ export default function Thumbnail({ src, name }) {
     <div className="thumb" style={frame}>
       <img
         src={src}
-        alt={`Pratinjau proyek ${name}`}
+        alt={t(`Pratinjau proyek ${name}`, `Preview of the ${name} project`)}
         loading="lazy"
         onError={() => setFailed(true)}
         style={{

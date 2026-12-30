@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { t } from "../i18n";
 import { colors } from "../theme";
 
 const THEME_COLOR = { dark: "#08090a", light: "#f7f8fa" };
@@ -27,8 +28,14 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      aria-label={isDark ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
-      title={isDark ? "Mode terang" : "Mode gelap"}
+      aria-label={
+        isDark
+          ? t("Ganti ke mode terang", "Switch to light mode")
+          : t("Ganti ke mode gelap", "Switch to dark mode")
+      }
+      title={
+        isDark ? t("Mode terang", "Light mode") : t("Mode gelap", "Dark mode")
+      }
       style={{
         width: "32px",
         height: "32px",

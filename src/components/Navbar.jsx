@@ -1,16 +1,18 @@
 import { useState, useEffect } from "react";
 import Logo from "./Logo";
+import LanguageSwitch from "./LanguageSwitch";
 import ThemeToggle from "./ThemeToggle";
+import { t } from "../i18n";
 import { colors, mono } from "../theme";
 
 // Urutannya sama dengan nomor section di halaman (01 Studio s.d. 07 FAQ).
 const LINKS = [
   { id: "about", label: "Studio" },
-  { id: "services", label: "Layanan" },
-  { id: "work", label: "Karya" },
-  { id: "clients", label: "Klien" },
-  { id: "process", label: "Proses" },
-  { id: "pricing", label: "Harga" },
+  { id: "services", label: t("Layanan", "Services") },
+  { id: "work", label: t("Karya", "Work") },
+  { id: "clients", label: t("Klien", "Clients") },
+  { id: "process", label: t("Proses", "Process") },
+  { id: "pricing", label: t("Harga", "Pricing") },
   { id: "faq", label: "FAQ" },
 ];
 
@@ -50,7 +52,7 @@ export default function Navbar() {
     if (!menuOpen) return;
 
     const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
-    const onResize = () => window.innerWidth > 880 && setMenuOpen(false);
+    const onResize = () => window.innerWidth > 980 && setMenuOpen(false);
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
@@ -95,12 +97,18 @@ export default function Navbar() {
           cursor: "pointer",
           fontFamily: "inherit",
         }}
-        aria-label="ASCEN LABS, kembali ke atas"
+        aria-label={t("ASCEN LABS, kembali ke atas", "ASCEN LABS, back to top")}
       >
         <Logo />
       </button>
 
-      <div style={{ display: "flex", alignItems: "center", gap: "1.25rem" }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "clamp(8px, 2vw, 1.25rem)",
+        }}
+      >
         <ul
           className="nav-links"
           style={{
@@ -132,7 +140,10 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <ThemeToggle />
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <LanguageSwitch section={active} />
+          <ThemeToggle />
+        </div>
 
         <button
           onClick={() => scrollTo("contact")}
@@ -153,7 +164,7 @@ export default function Navbar() {
           onMouseOver={(e) => (e.currentTarget.style.opacity = "0.82")}
           onMouseOut={(e) => (e.currentTarget.style.opacity = "1")}
         >
-          MULAI PROYEK
+          {t("MULAI PROYEK", "START A PROJECT")}
         </button>
 
         <button
@@ -161,7 +172,9 @@ export default function Navbar() {
           onClick={() => setMenuOpen((open) => !open)}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+          aria-label={
+            menuOpen ? t("Tutup menu", "Close menu") : t("Buka menu", "Open menu")
+          }
         >
           <span className={menuOpen ? "burger is-open" : "burger"} aria-hidden="true">
             <span />
@@ -211,7 +224,7 @@ export default function Navbar() {
             fontWeight: 500,
           }}
         >
-          MULAI PROYEK →
+          {t("MULAI PROYEK", "START A PROJECT")} →
         </button>
       </div>
     </nav>

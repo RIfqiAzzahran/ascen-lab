@@ -1,4 +1,5 @@
 import { about, team } from "../data/siteData";
+import { t } from "../i18n";
 import {
   colors,
   mono,
@@ -21,7 +22,9 @@ export default function About() {
   return (
     <section id="about" style={section} data-reveal-stagger>
       <p style={sectionLabel}>01 / Studio</p>
-      <h2 style={sectionTitle}>Tim kecil di Makassar</h2>
+      <h2 style={sectionTitle}>
+        {t("Tim kecil di Makassar", "A small team in Makassar")}
+      </h2>
 
       <div
         data-reveal-stagger

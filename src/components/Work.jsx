@@ -2,6 +2,7 @@ import { useState } from "react";
 import Thumbnail from "./Thumbnail";
 import CaseStudy from "./CaseStudy";
 import { work } from "../data/siteData";
+import { t } from "../i18n";
 import {
   colors,
   mono,
@@ -17,10 +18,13 @@ export default function Work() {
   return (
     <>
       <section id="work" style={section} data-reveal-stagger>
-        <p style={sectionLabel}>03 / Karya</p>
-        <h2 style={sectionTitle}>Proyek terpilih</h2>
+        <p style={sectionLabel}>03 / {t("Karya", "Work")}</p>
+        <h2 style={sectionTitle}>{t("Proyek terpilih", "Selected projects")}</h2>
         <p style={sectionIntro}>
-          Beberapa proyek yang sudah kami kerjakan dari desain sampai produksi.
+          {t(
+            "Beberapa proyek yang sudah kami kerjakan dari desain sampai produksi.",
+            "Some of the projects we have taken from design to production."
+          )}
         </p>
 
         <div
@@ -147,7 +151,7 @@ export default function Work() {
                           onClick={() => setCaseProject(project)}
                           className="case-trigger"
                         >
-                          Lihat studi kasus →
+                          {t("Lihat studi kasus", "View case study")} →
                         </button>
                       )}
                       {[

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { pricing, clients, contact, brand } from "../data/siteData";
+import { t } from "../i18n";
 import {
   colors,
   mono,
@@ -12,9 +13,13 @@ import {
 // Pesan WhatsApp berisi pilihan pengunjung; yang kosong tidak ikut ditulis.
 const whatsappLink = (type, features) => {
   const text = [
-    `Halo ${brand.name}, saya ingin menjadwalkan diskusi dan minta estimasi proyek.`,
-    type && `Jenis: ${type}`,
-    features.length > 0 && `Fitur:\n${features.map((f) => `- ${f}`).join("\n")}`,
+    t(
+      `Halo ${brand.name}, saya ingin menjadwalkan diskusi dan minta estimasi proyek.`,
+      `Hi ${brand.name}, I'd like to schedule a discussion and get a project estimate.`
+    ),
+    type && `${t("Jenis", "Type")}: ${type}`,
+    features.length > 0 &&
+      `${t("Fitur", "Features")}:\n${features.map((f) => `- ${f}`).join("\n")}`,
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -79,12 +84,18 @@ export default function Pricing() {
 
   return (
     <section id="pricing" style={section} data-reveal-stagger>
-      <p style={sectionLabel}>06 / Harga</p>
-      <h2 style={sectionTitle}>Harga mengikuti fitur yang Anda butuhkan</h2>
+      <p style={sectionLabel}>06 / {t("Harga", "Pricing")}</p>
+      <h2 style={sectionTitle}>
+        {t(
+          "Harga mengikuti fitur yang Anda butuhkan",
+          "Pricing follows the features you need"
+        )}
+      </h2>
       <p style={sectionIntro}>
-        Setiap proyek dikerjakan berdasarkan ruang lingkup kebutuhan bisnis
-        Anda. Ceritakan targetnya, lalu kami susun estimasi biaya dan waktu
-        secara tertulis.
+        {t(
+          "Setiap proyek dikerjakan berdasarkan ruang lingkup kebutuhan bisnis Anda. Ceritakan targetnya, lalu kami susun estimasi biaya dan waktu secara tertulis.",
+          "Every project is scoped around your business needs. Tell us your goal, and we'll put together a written cost and time estimate."
+        )}
       </p>
 
       {/* Bukti kepercayaan */}
@@ -197,7 +208,9 @@ export default function Pricing() {
           </div>
 
           <fieldset className="quote-group">
-            <legend>Apa yang ingin Anda buat?</legend>
+            <legend>
+              {t("Apa yang ingin Anda buat?", "What do you want to build?")}
+            </legend>
             <div className="quote-chips">
               {projectTypes.map((item) => (
                 <label key={item} className="quote-chip">
@@ -214,7 +227,9 @@ export default function Pricing() {
           </fieldset>
 
           <fieldset className="quote-group">
-            <legend>Fitur apa saja yang diinginkan?</legend>
+            <legend>
+              {t("Fitur apa saja yang diinginkan?", "Which features do you want?")}
+            </legend>
             <div className="quote-chips">
               {features.map((item) => (
                 <label key={item} className="quote-chip">
@@ -244,14 +259,14 @@ export default function Pricing() {
                 marginBottom: "12px",
               }}
             >
-              Sudah termasuk di setiap proyek
+              {t("Sudah termasuk di setiap proyek", "Included in every project")}
             </p>
             <CheckList items={included} />
           </div>
         </div>
 
         <div className="quote-summary">
-          <p style={summaryLabel}>Harga</p>
+          <p style={summaryLabel}>{t("Harga", "Price")}</p>
           <p
             style={{
               fontSize: "28px",
@@ -262,7 +277,7 @@ export default function Pricing() {
               marginBottom: "10px",
             }}
           >
-            Mengikuti fitur
+            {t("Mengikuti fitur", "Based on features")}
           </p>
           <p
             style={{
@@ -272,13 +287,15 @@ export default function Pricing() {
               marginBottom: "16px",
             }}
           >
-            Kami menghitung biayanya dari jenis proyek dan fitur yang Anda
-            pilih.
+            {t(
+              "Kami menghitung biayanya dari jenis proyek dan fitur yang Anda pilih.",
+              "We calculate the cost from the project type and the features you choose."
+            )}
           </p>
           <CheckList items={terms} />
 
           <div aria-live="polite" style={{ margin: "24px 0" }}>
-            <p style={summaryLabel}>Pilihan Anda</p>
+            <p style={summaryLabel}>{t("Pilihan Anda", "Your selection")}</p>
             <p
               style={{
                 fontSize: "14px",
@@ -287,7 +304,7 @@ export default function Pricing() {
                 lineHeight: 1.6,
               }}
             >
-              {type || "Jenis belum dipilih"}
+              {type || t("Jenis belum dipilih", "No project type selected")}
             </p>
             <p
               style={{
@@ -297,8 +314,11 @@ export default function Pricing() {
               }}
             >
               {selected.length > 0
-                ? `${selected.length} fitur: ${selected.join(", ")}`
-                : "Belum ada fitur yang dipilih"}
+                ? `${selected.length} ${t(
+                    "fitur",
+                    selected.length === 1 ? "feature" : "features"
+                  )}: ${selected.join(", ")}`
+                : t("Belum ada fitur yang dipilih", "No features selected yet")}
             </p>
           </div>
 
@@ -308,7 +328,7 @@ export default function Pricing() {
             rel="noopener noreferrer"
             className="quote-cta"
           >
-            Jadwalkan Diskusi & Estimasi →
+            {t("Jadwalkan Diskusi & Estimasi", "Schedule a Discussion & Estimate")} →
           </a>
           <p
             style={{
@@ -319,8 +339,10 @@ export default function Pricing() {
               marginTop: "10px",
             }}
           >
-            Diskusi awal gratis untuk memetakan ruang lingkup kebutuhan dan
-            estimasi biaya tertulis.
+            {t(
+              "Diskusi awal gratis untuk memetakan ruang lingkup kebutuhan dan estimasi biaya tertulis.",
+              "The initial discussion is free. We use it to map out your scope and prepare a written cost estimate."
+            )}
           </p>
         </div>
       </div>

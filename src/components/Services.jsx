@@ -1,4 +1,5 @@
 import { services } from "../data/siteData";
+import { t } from "../i18n";
 import {
   colors,
   mono,
@@ -11,11 +12,13 @@ import {
 export default function Services() {
   return (
     <section id="services" style={section} data-reveal-stagger>
-      <p style={sectionLabel}>02 / Layanan</p>
-      <h2 style={sectionTitle}>Yang kami kerjakan</h2>
+      <p style={sectionLabel}>02 / {t("Layanan", "Services")}</p>
+      <h2 style={sectionTitle}>{t("Yang kami kerjakan", "What we do")}</h2>
       <p style={sectionIntro}>
-        Kami menangani lima bidang ini sendiri. Anda bisa mengambil salah
-        satunya atau menggabungkan semuanya dalam satu proyek.
+        {t(
+          "Kami menangani lima bidang ini sendiri. Anda bisa mengambil salah satunya atau menggabungkan semuanya dalam satu proyek.",
+          "We handle all five of these areas ourselves. You can pick just one or combine them all in a single project."
+        )}
       </p>
 
       <div

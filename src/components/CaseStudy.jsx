@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import Thumbnail from "./Thumbnail";
 import { contact, brand } from "../data/siteData";
+import { t } from "../i18n";
 import { colors, mono } from "../theme";
 
 const headingStyle = {
@@ -14,7 +15,10 @@ const headingStyle = {
 
 const whatsappLink = (projectName) =>
   `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
-    `Halo ${brand.name}, saya baru membaca studi kasus ${projectName}. Saya ingin membuat proyek serupa.`
+    t(
+      `Halo ${brand.name}, saya baru membaca studi kasus ${projectName}. Saya ingin membuat proyek serupa.`,
+      `Hi ${brand.name}, I just read the ${projectName} case study. I'd like to build a similar project.`
+    )
   )}`;
 
 /**
@@ -69,7 +73,7 @@ export default function CaseStudy({ project, onClose }) {
           >
             <div>
               <p style={{ ...headingStyle, marginBottom: "8px" }}>
-                Studi kasus · {project.year}
+                {t("Studi kasus", "Case study")} · {project.year}
               </p>
               <h2
                 id="case-title"
@@ -86,7 +90,7 @@ export default function CaseStudy({ project, onClose }) {
             <button
               className="case-close"
               onClick={() => dialogRef.current.close()}
-              aria-label="Tutup studi kasus"
+              aria-label={t("Tutup studi kasus", "Close case study")}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <path d="M18 6L6 18M6 6l12 12" />
@@ -99,9 +103,9 @@ export default function CaseStudy({ project, onClose }) {
           {/* Ringkasan */}
           <dl className="case-meta">
             {[
-              ["Klien", cs.client],
-              ["Durasi", cs.duration],
-              ["Lingkup", cs.scope],
+              [t("Klien", "Client"), cs.client],
+              [t("Durasi", "Duration"), cs.duration],
+              [t("Lingkup", "Scope"), cs.scope],
             ]
               .filter(([, value]) => value)
               .map(([label, value]) => (
@@ -112,7 +116,7 @@ export default function CaseStudy({ project, onClose }) {
               ))}
           </dl>
 
-          <h3 style={headingStyle}>Tantangan</h3>
+          <h3 style={headingStyle}>{t("Tantangan", "Challenge")}</h3>
           <p
             style={{
               fontSize: "14px",
@@ -124,7 +128,7 @@ export default function CaseStudy({ project, onClose }) {
             {cs.challenge}
           </p>
 
-          <h3 style={headingStyle}>Solusi</h3>
+          <h3 style={headingStyle}>{t("Solusi", "Solution")}</h3>
           <ul
             style={{
               listStyle: "none",
@@ -155,7 +159,7 @@ export default function CaseStudy({ project, onClose }) {
 
           {cs.results?.length > 0 && (
             <>
-              <h3 style={headingStyle}>Hasil</h3>
+              <h3 style={headingStyle}>{t("Hasil", "Results")}</h3>
               <div className="case-results">
                 {cs.results.map((r) => (
                   <div key={r.label}>
@@ -223,7 +227,7 @@ export default function CaseStudy({ project, onClose }) {
                 color: colors.bg,
               }}
             >
-              Buat proyek serupa →
+              {t("Buat proyek serupa", "Build a similar project")} →
             </a>
           </div>
         </div>

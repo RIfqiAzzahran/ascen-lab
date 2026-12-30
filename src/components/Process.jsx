@@ -1,4 +1,5 @@
 import { process } from "../data/siteData";
+import { t } from "../i18n";
 import {
   colors,
   mono,
@@ -11,11 +12,13 @@ import {
 export default function Process() {
   return (
     <section id="process" style={section} data-reveal-stagger>
-      <p style={sectionLabel}>05 / Proses</p>
-      <h2 style={sectionTitle}>Cara kami bekerja</h2>
+      <p style={sectionLabel}>05 / {t("Proses", "Process")}</p>
+      <h2 style={sectionTitle}>{t("Cara kami bekerja", "How we work")}</h2>
       <p style={sectionIntro}>
-        Kami memakai empat tahap yang sama di setiap proyek, jadi Anda tahu
-        pekerjaannya sudah sampai mana.
+        {t(
+          "Kami memakai empat tahap yang sama di setiap proyek, jadi Anda tahu pekerjaannya sudah sampai mana.",
+          "We follow the same four stages on every project, so you always know how far along the work is."
+        )}
       </p>
 
       <div

@@ -1,4 +1,5 @@
 import { clients } from "../data/siteData";
+import { t } from "../i18n";
 import {
   colors,
   mono,
@@ -42,11 +43,13 @@ export default function Testimonials() {
 
   return (
     <section id="clients" style={section} data-reveal-stagger>
-      <p style={sectionLabel}>04 / Klien</p>
-      <h2 style={sectionTitle}>Apa kata mereka</h2>
+      <p style={sectionLabel}>04 / {t("Klien", "Clients")}</p>
+      <h2 style={sectionTitle}>{t("Apa kata mereka", "What they say")}</h2>
       <p style={sectionIntro}>
-        Bisnis dan organisasi yang sudah mempercayakan produk digitalnya kepada
-        kami.
+        {t(
+          "Bisnis dan organisasi yang sudah mempercayakan produk digitalnya kepada kami.",
+          "Businesses and organizations that have trusted us with their digital products."
+        )}
       </p>
 
       {/* Dipercaya oleh — bergerak ke kanan */}
@@ -61,7 +64,7 @@ export default function Testimonials() {
             marginBottom: "1rem",
           }}
         >
-          Dipercaya oleh
+          {t("Dipercaya oleh", "Trusted by")}
         </p>
         <Marquee
           items={logos}
@@ -87,7 +90,7 @@ export default function Testimonials() {
         direction="left"
         duration={45}
         repeat={2}
-        renderItem={(t, key) => (
+        renderItem={(item, key) => (
           <figure key={key} className="testimonial-card">
             <span
               aria-hidden="true"
@@ -109,7 +112,7 @@ export default function Testimonials() {
                 flex: 1,
               }}
             >
-              {t.quote}
+              {item.quote}
             </blockquote>
             <figcaption
               style={{
@@ -122,10 +125,10 @@ export default function Testimonials() {
             >
               <span className="testimonial-avatar">
                 <img
-                  src={t.logo}
+                  src={item.logo}
                   alt=""
                   loading="lazy"
-                  style={{ transform: `scale(${logoScale(t.logo)})` }}
+                  style={{ transform: `scale(${logoScale(item.logo)})` }}
                 />
               </span>
               <span style={{ minWidth: 0 }}>
@@ -137,9 +140,9 @@ export default function Testimonials() {
                     fontWeight: 500,
                   }}
                 >
-                  {t.name || t.company}
+                  {item.name || item.company}
                 </span>
-                {t.name && (
+                {item.name && (
                   <span
                     style={{
                       display: "block",
@@ -151,7 +154,7 @@ export default function Testimonials() {
                       textOverflow: "ellipsis",
                     }}
                   >
-                    {[t.role, t.company].filter(Boolean).join(", ")}
+                    {[item.role, item.company].filter(Boolean).join(", ")}
                   </span>
                 )}
               </span>

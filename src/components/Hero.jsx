@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { brand } from "../data/siteData";
+import { t } from "../i18n";
 import { colors, mono } from "../theme";
 
 const LINES = brand.headline;
@@ -182,7 +183,7 @@ export default function Hero() {
             onMouseOver={(e) => (e.currentTarget.style.opacity = "0.82")}
             onMouseOut={(e) => (e.currentTarget.style.opacity = "1")}
           >
-            Lihat karya kami
+            {t("Lihat karya kami", "See our work")}
           </button>
           <button
             onClick={() => scrollTo("contact")}
@@ -206,7 +207,7 @@ export default function Hero() {
               e.currentTarget.style.color = colors.textMuted;
             }}
           >
-            Diskusikan proyek
+            {t("Diskusikan proyek", "Discuss a project")}
           </button>
         </div>
       </div>

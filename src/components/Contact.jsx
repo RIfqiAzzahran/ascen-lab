@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { contact, brand } from "../data/siteData";
+import { t } from "../i18n";
 import { colors, mono, section, sectionLabel, sectionTitle } from "../theme";
 
 const LINKS = [
@@ -32,9 +33,12 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const subject = `Proyek baru dari ${form.name}`;
+    const subject = t(
+      `Proyek baru dari ${form.name}`,
+      `New project from ${form.name}`,
+    );
     const body = [
-      `Nama    : ${form.name}`,
+      `${t("Nama", "Name")}    : ${form.name}`,
       `Email   : ${form.email}`,
       "",
       form.message,
@@ -51,11 +55,16 @@ export default function Contact() {
   const handleWhatsApp = () => {
     if (!form.name || !form.message) return;
     const text = [
-      `Halo ${brand.name}, saya ${form.name}.`,
+      t(
+        `Halo ${brand.name}, saya ${form.name}.`,
+        `Hi ${brand.name}, I'm ${form.name}.`,
+      ),
       "",
       form.message,
       "",
-      form.email ? `Email saya: ${form.email}` : "",
+      form.email
+        ? `${t("Email saya", "My email")}: ${form.email}`
+        : "",
     ]
       .filter(Boolean)
       .join("\n");
@@ -82,8 +91,10 @@ export default function Contact() {
 
   return (
     <section id="contact" style={section} data-reveal-stagger>
-      <p style={sectionLabel}>08 / Kontak</p>
-      <h2 style={sectionTitle}>Diskusikan proyek Anda</h2>
+      <p style={sectionLabel}>08 / {t("Kontak", "Contact")}</p>
+      <h2 style={sectionTitle}>
+        {t("Diskusikan proyek Anda", "Let's discuss your project")}
+      </h2>
 
       <div
         data-reveal-stagger
@@ -105,8 +116,10 @@ export default function Contact() {
               maxWidth: "400px",
             }}
           >
-            Ceritakan ide Anda, walau masih kasar. Kami balas dalam 1×24 jam
-            dengan pertanyaan lanjutan atau ajakan ngobrol singkat.
+            {t(
+              "Ceritakan ide Anda, walau masih kasar. Kami balas dalam 1×24 jam dengan pertanyaan lanjutan atau ajakan ngobrol singkat.",
+              "Tell us about your idea, even if it's still rough. We reply within 24 hours with follow-up questions or an invitation to a short chat.",
+            )}
           </p>
 
           <div
@@ -169,7 +182,7 @@ export default function Contact() {
         >
           <input
             type="text"
-            placeholder="Nama Anda"
+            placeholder={t("Nama Anda", "Your name")}
             required
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -179,7 +192,7 @@ export default function Contact() {
           />
           <input
             type="email"
-            placeholder="Email Anda"
+            placeholder={t("Email Anda", "Your email")}
             required
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -188,7 +201,10 @@ export default function Contact() {
             onBlur={(e) => (e.target.style.borderColor = colors.border)}
           />
           <textarea
-            placeholder="Ceritakan proyek Anda..."
+            placeholder={t(
+              "Ceritakan proyek Anda...",
+              "Tell us about your project...",
+            )}
             required
             rows={5}
             value={form.message}
@@ -215,7 +231,9 @@ export default function Contact() {
               onMouseOver={(e) => (e.currentTarget.style.opacity = "0.85")}
               onMouseOut={(e) => (e.currentTarget.style.opacity = "1")}
             >
-              {sent ? "Email dibuka ✓" : "Kirim lewat email"}
+              {sent
+                ? t("Email dibuka ✓", "Email opened ✓")
+                : t("Kirim lewat email", "Send by email")}
             </button>
 
             <button
@@ -240,7 +258,7 @@ export default function Contact() {
                 (e.currentTarget.style.borderColor = colors.border)
               }
             >
-              Kirim lewat WhatsApp
+              {t("Kirim lewat WhatsApp", "Send by WhatsApp")}
             </button>
           </div>
 
@@ -252,8 +270,10 @@ export default function Contact() {
               lineHeight: 1.7,
             }}
           >
-            Tombol di atas membuka email atau WhatsApp dengan pesan yang sudah
-            terisi. Anda tinggal menekan kirim.
+            {t(
+              "Tombol di atas membuka email atau WhatsApp dengan pesan yang sudah terisi. Anda tinggal menekan kirim.",
+              "The buttons above open your email app or WhatsApp with the message already filled in. You just press send.",
+            )}
           </p>
         </form>
       </div>

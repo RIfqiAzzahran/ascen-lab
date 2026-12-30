@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { faq, contact, brand } from "../data/siteData";
+import { t } from "../i18n";
 import {
   colors,
   mono,
@@ -10,7 +11,10 @@ import {
 } from "../theme";
 
 const whatsappLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
-  `Halo ${brand.name}, saya punya pertanyaan seputar pembuatan website.`
+  t(
+    `Halo ${brand.name}, saya punya pertanyaan seputar pembuatan website.`,
+    `Hi ${brand.name}, I have a question about building a website.`
+  )
 )}`;
 
 export default function Faq() {
@@ -20,10 +24,14 @@ export default function Faq() {
   return (
     <section id="faq" style={section} data-reveal-stagger>
       <p style={sectionLabel}>07 / FAQ</p>
-      <h2 style={sectionTitle}>Pertanyaan yang sering diajukan</h2>
+      <h2 style={sectionTitle}>
+        {t("Pertanyaan yang sering diajukan", "Frequently asked questions")}
+      </h2>
       <p style={sectionIntro}>
-        Hal-hal yang biasanya ditanyakan sebelum mulai proyek. Tidak menemukan
-        jawabannya?{" "}
+        {t(
+          "Hal-hal yang biasanya ditanyakan sebelum mulai proyek. Tidak menemukan jawabannya?",
+          "What people usually ask before starting a project. Can't find your answer?"
+        )}{" "}
         <a
           href={whatsappLink}
           target="_blank"
@@ -31,7 +39,7 @@ export default function Faq() {
           className="work-link"
           style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
         >
-          Tanya langsung via WhatsApp
+          {t("Tanya langsung via WhatsApp", "Ask us directly on WhatsApp")}
         </a>
         .
       </p>

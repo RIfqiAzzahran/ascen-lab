@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- Halaman bahasa Inggris. Versi Indonesia: index.html, ubah keduanya. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08090a" />
+    <title>ASCEN LABS | Digital Product Studio</title>
+    <meta
+      name="description"
+      content="ASCEN LABS is a digital product studio in Makassar, Indonesia. We build web apps, APIs, and interfaces, from first sketch to production release."
+    />
+    <!-- Domain di tag-tag berikut diisi saat build, atur SITE_URL di vite.config.js -->
+    <link rel="canonical" href="%SITE_URL%/en/" />
+    <link rel="alternate" hreflang="id" href="%SITE_URL%/" />
+    <link rel="alternate" hreflang="en" href="%SITE_URL%/en/" />
+    <link rel="alternate" hreflang="x-default" href="%SITE_URL%/" />
+
+    <!-- Pratinjau saat link dibagikan (WhatsApp, Instagram, LinkedIn, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ASCEN LABS" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="id_ID" />
+    <meta property="og:url" content="%SITE_URL%/en/" />
+    <meta property="og:title" content="ASCEN LABS | Digital Product Studio" />
+    <meta
+      property="og:description"
+      content="Digital product studio in Makassar, Indonesia. Web, APIs, and interface design."
+    />
+    <meta property="og:image" content="%SITE_URL%/og-image-en.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ASCEN LABS: We build digital products" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ASCEN LABS | Digital Product Studio" />
+    <meta
+      name="twitter:description"
+      content="Digital product studio in Makassar, Indonesia. Web, APIs, and interface design."
+    />
+    <meta name="twitter:image" content="%SITE_URL%/og-image-en.png" />
+
+    <!-- Nama situs di hasil pencarian Google -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "ASCEN LABS",
+        "alternateName": ["Ascen Labs", "ascenlab.site"],
+        "url": "%SITE_URL%/"
+      }
+    </script>
+    <!-- Data terstruktur untuk hasil pencarian lokal Google -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "ASCEN LABS",
+        "description": "Digital product studio in Makassar, Indonesia, building web apps, APIs, and interfaces from first sketch to production release.",
+        "url": "%SITE_URL%/",
+        "logo": "%SITE_URL%/logo.png",
+        "image": "%SITE_URL%/og-image-en.png",
+        "email": "ascen.labs@gmail.com",
+        "telephone": "+6287716663695",
+        "sameAs": [
+          "https://www.instagram.com/ascenlab.site",
+          "https://www.tiktok.com/@ascenlab.site"
+        ],
+        "foundingDate": "2023",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Makassar",
+          "addressRegion": "Sulawesi Selatan",
+          "addressCountry": "ID"
+        },
+        "areaServed": { "@type": "Country", "name": "Indonesia" },
+        "knowsAbout": [
+          "Website development",
+          "Web application",
+          "Mobile apps",
+          "Landing page",
+          "Backend & API",
+          "UI/UX design"
+        ]
+      }
+    </script>
+    <!-- Harus berupa file (bukan data:) supaya ikon muncul di hasil pencarian Google -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // Pasang tema sebelum render supaya tidak berkedip.
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+        }
+        document.documentElement.dataset.theme = theme;
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute("content", theme === "light" ? "#f7f8fa" : "#08090a");
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
