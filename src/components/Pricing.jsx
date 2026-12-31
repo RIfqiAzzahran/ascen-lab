@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { pricing, clients, contact, brand } from "../data/siteData";
+import { pricing, contact, brand } from "../data/siteData";
 import { t } from "../i18n";
 import {
   colors,
@@ -69,7 +69,7 @@ const CheckList = ({ items }) => (
 );
 
 export default function Pricing() {
-  const { trust, title, scope, projectTypes, features, included, terms } =
+  const { assurances, title, scope, projectTypes, features, included, terms } =
     pricing;
   const [type, setType] = useState("");
   const [selected, setSelected] = useState([]);
@@ -98,12 +98,11 @@ export default function Pricing() {
         )}
       </p>
 
-      {/* Bukti kepercayaan */}
+      {/* Jaminan transaksi: termin, revisi, kontrak */}
       <div
         style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
           gap: "1.5rem 2rem",
           padding: "1.5rem 1.6rem",
           marginBottom: "14px",
@@ -112,73 +111,33 @@ export default function Pricing() {
           borderRadius: "14px",
         }}
       >
-        <div style={{ flexShrink: 0 }}>
-          <span
-            style={{
-              display: "block",
-              fontSize: "40px",
-              fontWeight: 500,
-              letterSpacing: "-0.04em",
-              lineHeight: 1,
-              color: colors.accent,
-            }}
-          >
-            {trust.value}
-          </span>
-          <span
-            style={{
-              fontFamily: mono,
-              fontSize: "10px",
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              color: colors.textDim,
-            }}
-          >
-            {trust.label}
-          </span>
-        </div>
-
-        <div style={{ flex: "1 1 320px" }}>
-          <p
-            style={{
-              fontSize: "15px",
-              fontWeight: 500,
-              color: colors.text,
-              letterSpacing: "-0.01em",
-              marginBottom: "6px",
-            }}
-          >
-            {trust.headline}
-          </p>
-          <p
-            style={{
-              fontSize: "13px",
-              color: colors.textMuted,
-              lineHeight: 1.75,
-              marginBottom: "12px",
-            }}
-          >
-            {trust.description}
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-            {clients.logos.map(({ name }) => (
-              <span
-                key={name}
-                style={{
-                  fontFamily: mono,
-                  fontSize: "11px",
-                  padding: "4px 8px",
-                  background: colors.bg,
-                  border: `1px solid ${colors.border}`,
-                  borderRadius: "5px",
-                  color: colors.textMuted,
-                }}
-              >
-                {name}
-              </span>
-            ))}
+        {assurances.map((item) => (
+          <div key={item.label}>
+            <p style={{ ...summaryLabel, color: colors.accent }}>
+              {item.label}
+            </p>
+            <h3
+              style={{
+                fontSize: "15px",
+                fontWeight: 500,
+                color: colors.text,
+                letterSpacing: "-0.01em",
+                marginBottom: "6px",
+              }}
+            >
+              {item.title}
+            </h3>
+            <p
+              style={{
+                fontSize: "13px",
+                color: colors.textMuted,
+                lineHeight: 1.75,
+              }}
+            >
+              {item.description}
+            </p>
           </div>
-        </div>
+        ))}
       </div>
 
       {/* Pilih kebutuhan → minta penawaran */}

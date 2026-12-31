@@ -103,7 +103,7 @@ export default function CaseStudy({ project, onClose }) {
           {/* Ringkasan */}
           <dl className="case-meta">
             {[
-              [t("Klien", "Client"), cs.client],
+              [t("Klien", "Client"), cs.client ?? project.client],
               [t("Durasi", "Duration"), cs.duration],
               [t("Lingkup", "Scope"), cs.scope],
             ]

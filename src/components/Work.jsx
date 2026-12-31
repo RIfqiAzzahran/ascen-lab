@@ -101,6 +101,18 @@ export default function Work() {
                     </span>
                   </div>
 
+                  {project.client && (
+                    <p
+                      style={{
+                        fontSize: "12px",
+                        color: colors.textDim,
+                        marginBottom: "8px",
+                      }}
+                    >
+                      {t("Klien", "Client")}: {project.client}
+                    </p>
+                  )}
+
                   <p
                     style={{
                       fontSize: "13px",

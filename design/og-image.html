@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  Sumber public/og-image.png dan public/og-image-en.png (1200×630).
+  WhatsApp sering memotong gambar ini jadi kotak dari tengah, jadi semua isi
+  harus berada di dalam kotak 630×630 di tengah (lihat .safe).
+  Versi Inggris: buka dengan ?lang=en. Simpan sebagai PNG lewat Chrome:
+    chrome --headless --window-size=1200,630 --screenshot=og-image.png "file://…/og-image.html"
+  Setelah gambarnya diganti, naikkan ?v= di index.html dan en/index.html.
+-->
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=JetBrains+Mono&display=block"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 115%, rgba(124, 158, 255, 0.26), transparent 60%),
+          #08090a;
+        color: #f2f3f5;
+        font-family: Inter, sans-serif;
+      }
+      .safe {
+        width: 630px;
+        height: 630px;
+        margin: 0 auto;
+        padding: 0 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .icon { width: 150px; height: 128px; }
+      .name {
+        margin-top: 14px;
+        font-size: 40px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+      }
+      h1 {
+        margin-top: 44px;
+        font-size: 76px;
+        font-weight: 500;
+        letter-spacing: -0.045em;
+        line-height: 1.08;
+        white-space: nowrap;
+      }
+      h1 span { color: #7c9eff; }
+      .tagline {
+        margin-top: 30px;
+        font: 22px "JetBrains Mono", monospace;
+        color: #9aa1a9;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="safe">
+      <svg class="icon" viewBox="1 3.5 30 25.6" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="#7c9eff" d="M4.5 22L16 6.2L27.5 22" />
+        <path stroke="#f2f3f5" d="M10.2 26.4L16 18.4L21.8 26.4" />
+      </svg>
+      <p class="name">ASCEN LABS</p>
+      <h1></h1>
+      <p class="tagline">Digital product studio · Makassar</p>
+    </div>
+    <script>
+      const en = new URLSearchParams(location.search).get("lang") === "en";
+      document.querySelector("h1").innerHTML = en
+        ? "We build<br />digital products<span>.</span>"
+        : "Kami bangun<br />produk digital<span>.</span>";
+    </script>
+  </body>
+</html>

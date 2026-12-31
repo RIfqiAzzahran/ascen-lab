@@ -98,62 +98,80 @@ export const team = [
   },
 ];
 
+/*
+ * ── LAYANAN ──────────────────────────────────────────────────────────────────
+ * description → manfaat untuk pemilik bisnis, tanpa istilah teknis.
+ * tags        → contoh hasil yang didapat klien.
+ * tech        → istilah teknis, tampil kecil di bagian bawah kartu.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
 export const services = [
   {
     id: "01",
     title: "Web Application",
     description: t(
-      "Aplikasi web yang cepat dan responsif. Kami membangunnya dengan React atau Laravel Livewire.",
-      "Fast, responsive web applications. We build them with React or Laravel Livewire."
+      "Website dan sistem bisnis yang cepat dibuka, baik di HP maupun laptop. Teknologinya kami pilih sesuai kebutuhan dan skala proyek Anda.",
+      "Websites and business systems that load fast on phones and laptops. We choose the technology to fit your project's needs and scale."
     ),
     tags: [
       t("Company profile", "Company website"),
       t("Toko online", "Online store"),
       t("Sistem internal", "Internal system"),
     ],
+    tech: ["React", "Laravel", "Livewire", "Go"],
   },
   {
     id: "02",
     title: "Mobile App",
     description: t(
-      "Aplikasi Android dengan React Native, sampai terbit di Google Play.",
-      "Android apps built with React Native, all the way to release on Google Play."
+      "Aplikasi Android untuk pelanggan atau tim Anda. Kami kerjakan sampai terbit di Google Play.",
+      "Android apps for your customers or your team. We handle everything through to release on Google Play."
     ),
     tags: [
       t("Aplikasi Android", "Android app"),
       t("Rilis ke Google Play", "Google Play release"),
     ],
+    tech: ["React Native", "Expo", "Firebase"],
   },
   {
     id: "03",
     title: "Backend & API",
     description: t(
-      "REST API yang aman dan terdokumentasi, termasuk rancangan database-nya.",
-      "Secure, documented REST APIs, including the database design."
+      "Website, aplikasi, dan sistem lain yang Anda pakai saling terhubung otomatis, dengan data yang tersimpan aman di satu tempat.",
+      "Your website, app, and other systems connect automatically, with data stored securely in one place."
     ),
     tags: [
-      "Database",
       t("Integrasi sistem", "System integration"),
-      t("Dokumentasi API", "API documentation"),
+      t("Pembayaran online", "Online payments"),
+      t("Data terpusat", "Centralized data"),
     ],
+    tech: ["REST API", "PostgreSQL", "MySQL", t("Dokumentasi API", "API docs")],
   },
   {
     id: "04",
     title: "Product Design",
     description: t(
-      "Wireframe, prototipe, dan design system yang siap dipakai developer.",
-      "Wireframes, prototypes, and design systems that are ready for developers to use."
+      "Rancangan tampilan yang bisa Anda nilai sebelum coding dimulai, jadi perubahan besar ketahuan lebih awal.",
+      "Interface designs you can review before coding starts, so big changes come up early."
     ),
-    tags: ["Wireframe", t("Prototipe", "Prototype"), "Design system"],
+    tags: [
+      t("Desain tampilan", "Interface design"),
+      t("Prototipe", "Prototype"),
+    ],
+    tech: ["Wireframe", "Design system"],
   },
   {
     id: "05",
     title: "Infrastructure",
     description: t(
-      "Setup server, pipeline deployment, dan monitoring setelah rilis.",
-      "Server setup, deployment pipelines, and monitoring after launch."
+      "Rilis yang stabil dan mudah dipantau, supaya gangguan cepat diketahui setelah sistem berjalan.",
+      "Stable releases that are easy to monitor, so problems are spotted quickly once your system is live."
     ),
-    tags: [t("Setup server", "Server setup"), "Deployment", "Monitoring"],
+    tags: [
+      t("Setup server", "Server setup"),
+      t("Pemantauan setelah rilis", "Post-launch monitoring"),
+    ],
+    tech: [t("Pipeline deployment", "Deployment pipeline"), "AWS"],
   },
 ];
 
@@ -165,6 +183,8 @@ export const services = [
  *   name: "Nama Proyek",              // wajib — judul yang tampil
  *   category: "E-commerce",           // wajib — label singkat, 1–2 kata
  *   year: "2025",                     // wajib — tahun rilis
+ *   client: "PT Nama Klien",          // opsional — tampil "Klien: ..." di kartu; isi
+ *                                     //   kalau klien tidak terlihat dari nama proyek
  *   description: t("Satu-dua kalimat.", "One or two sentences."),
  *                                     // wajib — apa yang dibangun & untuk siapa
  *   tags: ["React", "Laravel"],       // wajib — stack utama, 2–4 item
@@ -173,11 +193,11 @@ export const services = [
  *                                     //   biarkan "" → tampil placeholder inisial
  *   github: "https://github.com/...", // opsional — hapus/kosongkan jika privat
  *   live: "https://...",              // opsional — hapus/kosongkan jika belum rilis
- *   caseStudy: { ... },               // opsional — muncul tombol "Lihat studi kasus"
+ *   caseStudy: { ... },               // wajib — isi tombol "Lihat studi kasus"
  * }
  *
  * caseStudy (lihat contoh di proyek Geely). client, duration, dan results
- * boleh dikosongkan:
+ * boleh dikosongkan; client yang kosong memakai client milik proyek:
  *   client, duration, scope  → ringkasan singkat di bagian atas
  *   challenge                → masalah klien sebelum proyek, 1 paragraf
  *   solution                 → daftar poin apa yang kami bangun
@@ -258,6 +278,10 @@ export const work = [
     name: "HRIS (Human Resource Information System) Application",
     category: "Web Application",
     year: "2026",
+    client: t(
+      "Nama dirahasiakan (sistem internal klien)",
+      "Name withheld (client's internal system)"
+    ),
     description: t(
       "Sistem HRIS internal untuk absensi pegawai, manajemen shift dan cuti, hingga rekap laporan karyawan dalam satu dashboard terpusat.",
       "An internal HRIS for employee attendance, shift and leave management, and employee reports, all in one central dashboard."
@@ -309,7 +333,7 @@ export const work = [
     tags: ["React", "Go", "PostgreSQL"],
     image: "/work/cpns.webp",
     github: "",
-    live: "",
+    live: "https://www.sobat-edukasi.online",
     caseStudy: {
       // DATA CONTOH — ganti dengan cerita & angka proyek yang sebenarnya.
       client: "Sobat Edukasi",
@@ -500,11 +524,44 @@ export const work = [
     image: "/work/ataya.webp",
     github: "",
     live: "",
+    // Modul diambil dari tampilan aplikasi. Tambahkan duration dan results
+    // kalau datanya sudah ada; bagian yang kosong tidak ditampilkan.
+    caseStudy: {
+      client: "Ataya Shop",
+      scope: t(
+        "Toko online, kasir, stok, dan absensi karyawan",
+        "Online store, point of sale, stock, and employee attendance"
+      ),
+      challenge: t(
+        "Ataya Shop menjual hijab dan pakaian. Toko ini membutuhkan penjualan online, kasir, stok, dan absensi karyawan yang berjalan di satu sistem, supaya pemilik bisa memantau semuanya dari satu tempat.",
+        "Ataya Shop sells hijabs and clothing. The store needed online sales, the cashier, stock, and employee attendance to run in one system, so the owner could keep track of everything in one place."
+      ),
+      solution: [
+        t(
+          "Toko online dengan pembayaran lewat payment gateway.",
+          "An online store with payments through a payment gateway."
+        ),
+        t(
+          "Kasir dan daftar order untuk mencatat setiap transaksi.",
+          "A point of sale and order list that record every transaction."
+        ),
+        t(
+          "Pengelolaan produk, kategori, stok, dan supplier.",
+          "Product, category, stock, and supplier management."
+        ),
+        t("Absensi karyawan.", "Employee attendance."),
+        t(
+          "Beranda berisi total transaksi, pemasukan, kehadiran karyawan, dan stok produk.",
+          "A home dashboard showing total transactions, revenue, employee attendance, and product stock."
+        ),
+      ],
+    },
   },
   {
     name: "RAHABOX",
     category: "Android Application",
     year: "2026",
+    client: "PT Pusat Karya Kreatif",
     description: t(
       "Aplikasi streaming drama pendek dengan pemutar video per episode, langganan VIP, sistem Koin Emas dan Perak, program referral, serta notifikasi film terbaru. Terintegrasi dengan pembayaran Google Play dan iklan AdMob.",
       "A short drama streaming app with an episode-based video player, VIP subscriptions, a Gold and Silver Coin system, a referral program, and new release notifications. Integrated with Google Play payments and AdMob ads."
@@ -513,6 +570,40 @@ export const work = [
     image: "/work/Rahabox.webp",
     github: "",
     live: "https://play.google.com/store/apps/details?id=com.rahabox.mobile",
+    // Fitur diambil dari aplikasinya. Tambahkan duration dan results kalau
+    // datanya sudah ada; bagian yang kosong tidak ditampilkan.
+    caseStudy: {
+      scope: t(
+        "Aplikasi Android, pembayaran, iklan, rilis ke Google Play",
+        "Android app, payments, ads, Google Play release"
+      ),
+      challenge: t(
+        "PT Pusat Karya Kreatif membutuhkan aplikasi Android sendiri untuk menayangkan drama pendek per episode, dengan pendapatan dari langganan, koin, dan iklan dalam satu aplikasi.",
+        "PT Pusat Karya Kreatif needed its own Android app for streaming short dramas by episode, with revenue from subscriptions, coins, and ads in a single app."
+      ),
+      solution: [
+        t(
+          "Pemutar video per episode, lengkap dengan pencarian judul dan genre.",
+          "An episode-based video player, with search by title and genre."
+        ),
+        t(
+          "Langganan VIP dan isi ulang koin lewat pembayaran Google Play.",
+          "VIP subscriptions and coin top-ups through Google Play payments."
+        ),
+        t(
+          "Sistem Koin Emas dan Perak serta program referral.",
+          "A Gold and Silver Coin system and a referral program."
+        ),
+        t(
+          "Iklan AdMob sebagai sumber pendapatan tambahan.",
+          "AdMob ads as an additional revenue source."
+        ),
+        t(
+          "Notifikasi saat ada film terbaru.",
+          "Notifications when new titles are released."
+        ),
+      ],
+    },
   },
 ];
 
@@ -531,7 +622,7 @@ export const clients = {
     { name: "HIMASTAT FMIPA Unhas", src: "/Logo/himastat.webp" },
     { name: "Ataya Shop", src: "/Logo/ataya.webp" },
     { name: "Kupliq Cafe", src: "/Logo/kupliq.webp", scale: 1.25 },
-    { name: "PT Pusat Raya Kreatif", src: "/Logo/pusatrayakreatif.webp" },
+    { name: "PT Pusat Karya Kreatif", src: "/Logo/pusatrayakreatif.webp" },
   ],
   testimonials: [
     {
@@ -579,7 +670,7 @@ export const clients = {
         "Aplikasinya stabil dan pembayaran lewat Google Play berjalan lancar. Fitur koin dan referral membantu kami menjaga pengguna tetap aktif.",
         "The app is stable and payments through Google Play run smoothly. The coin and referral features help us keep users active."
       ),
-      company: "PT Pusat Raya Kreatif",
+      company: "PT Pusat Karya Kreatif",
       logo: "/Logo/pusatrayakreatif.webp",
     },
   ],
@@ -621,19 +712,33 @@ export const process = [
 ];
 
 export const pricing = {
-  trust: {
-    // Jumlah dan nama klien diambil dari clients.logos supaya selalu sama.
-    value: String(clients.logos.length),
-    label: t("perusahaan & organisasi", "companies & organizations"),
-    headline: t(
-      `${clients.logos.length} perusahaan dan organisasi sudah memakai jasa kami.`,
-      `${clients.logos.length} companies and organizations have used our services.`
-    ),
-    description: t(
-      "Klien kami antara lain dealer mobil, kafe, toko online, dan organisasi kampus.",
-      "Our clients include a car dealership, a cafe, an online store, and a student organization."
-    ),
-  },
+  // Jaminan transaksi. Samakan dengan jawaban FAQ soal pembayaran & revisi.
+  assurances: [
+    {
+      label: t("Termin", "Payment"),
+      title: t("Bayar bertahap", "Pay in stages"),
+      description: t(
+        "DP di awal, pelunasan setelah hasilnya Anda setujui. Untuk proyek besar, termin bisa mengikuti milestone.",
+        "A deposit upfront, then the balance once you approve the result. Larger projects can follow milestones."
+      ),
+    },
+    {
+      label: t("Revisi", "Revisions"),
+      title: t("Revisi sudah termasuk", "Revisions included"),
+      description: t(
+        "Tidak ada biaya tambahan selama revisinya masih dalam ruang lingkup yang disepakati.",
+        "There is no extra charge as long as revisions stay within the agreed scope."
+      ),
+    },
+    {
+      label: t("Kontrak", "Contract"),
+      title: t("Tertulis sebelum mulai", "In writing before we start"),
+      description: t(
+        "Ruang lingkup, jadwal, biaya, dan ketentuan revisi tercantum di kontrak yang disepakati bersama.",
+        "Scope, schedule, cost, and revision terms are set out in a contract we both agree to."
+      ),
+    },
+  ],
   title: "Custom Web & System Development",
   scope: t(
     "Aplikasi web internal, HRIS, sistem ujian CAT/CBT, digital showroom dan lead tracking, serta company profile dan landing page custom.",
@@ -674,10 +779,6 @@ export const pricing = {
     t(
       "Estimasi biaya tertulis sesuai ruang lingkup",
       "Written cost estimate based on scope"
-    ),
-    t(
-      "Pembayaran bertahap dengan DP di awal",
-      "Staged payments with an upfront deposit"
     ),
   ],
 };

@@ -86,6 +86,18 @@ export default function Services() {
                 </span>
               ))}
             </div>
+
+            <p
+              style={{
+                fontFamily: mono,
+                fontSize: "11px",
+                color: colors.textDim,
+                lineHeight: 1.7,
+                marginTop: "14px",
+              }}
+            >
+              {service.tech.join(" · ")}
+            </p>
           </div>
         ))}
       </div>
