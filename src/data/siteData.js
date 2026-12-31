@@ -221,7 +221,7 @@ export const work = [
     tags: ["React", "Laravel", "MySQL"],
     image: "/work/geely.webp",
     github: "",
-    live: "",
+    live: "https://geelyrickleangroup.id",
     caseStudy: {
       // DATA CONTOH — ganti dengan cerita & durasi proyek yang sebenarnya.
       // Tambahkan results kalau angka hasilnya sudah terbukti.
@@ -270,7 +270,7 @@ export const work = [
     tags: ["React", "Laravel", "MySQL"],
     image: "/work/hris.webp",
     github: "",
-    live: "",
+    live: "https://curasys.id",
     // Modul diambil dari tampilan aplikasi. Tambahkan client, duration, dan
     // results kalau datanya sudah ada; bagian yang kosong tidak ditampilkan.
     caseStudy: {
@@ -362,7 +362,7 @@ export const work = [
     tags: ["React", "Laravel", "MySQL"],
     image: "/work/himastat.webp",
     github: "",
-    live: "",
+    live: "https://himastat.sci.unhas.ac.id",
     caseStudy: {
       // DATA CONTOH — ganti dengan cerita & durasi proyek yang sebenarnya.
       // Tambahkan results kalau angka hasilnya sudah terbukti.
