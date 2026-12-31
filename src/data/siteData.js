@@ -223,7 +223,8 @@ export const work = [
     github: "",
     live: "",
     caseStudy: {
-      // DATA CONTOH — ganti dengan cerita & angka proyek yang sebenarnya.
+      // DATA CONTOH — ganti dengan cerita & durasi proyek yang sebenarnya.
+      // Tambahkan results kalau angka hasilnya sudah terbukti.
       client: "Geely Ricklean Group Makassar",
       duration: t("6 minggu", "6 weeks"),
       scope: t(
@@ -251,26 +252,6 @@ export const work = [
           "Halaman promo yang bisa diperbarui tim marketing tanpa bantuan developer.",
           "Promo pages the marketing team can update without a developer."
         ),
-      ],
-      results: [
-        {
-          value: "3×",
-          label: t(
-            "lebih banyak booking test drive",
-            "more test drive bookings"
-          ),
-        },
-        {
-          value: t("< 2 dtk", "< 2 s"),
-          label: t("waktu muat halaman utama", "homepage load time"),
-        },
-        {
-          value: "100%",
-          label: t(
-            "leads tercatat di satu dashboard",
-            "of leads recorded in one dashboard"
-          ),
-        },
       ],
     },
   },
@@ -335,7 +316,8 @@ export const work = [
     github: "",
     live: "https://www.sobat-edukasi.online",
     caseStudy: {
-      // DATA CONTOH — ganti dengan cerita & angka proyek yang sebenarnya.
+      // DATA CONTOH — ganti dengan cerita & durasi proyek yang sebenarnya.
+      // Tambahkan results kalau angka hasilnya sudah terbukti.
       client: "Sobat Edukasi",
       duration: t("8 minggu", "8 weeks"),
       scope: t(
@@ -364,29 +346,6 @@ export const work = [
           "Admin panel for managing the question bank and practice test packages."
         ),
       ],
-      results: [
-        {
-          value: t("1.000+", "1,000+"),
-          label: t(
-            "sesi tryout dikerjakan",
-            "practice test sessions completed"
-          ),
-        },
-        {
-          value: t("99,9%", "99.9%"),
-          label: t(
-            "uptime saat tryout serentak",
-            "uptime during simultaneous practice tests"
-          ),
-        },
-        {
-          value: t("4,8/5", "4.8/5"),
-          label: t(
-            "rating kepuasan peserta",
-            "participant satisfaction rating"
-          ),
-        },
-      ],
     },
   },
   {
@@ -405,7 +364,8 @@ export const work = [
     github: "",
     live: "",
     caseStudy: {
-      // DATA CONTOH — ganti dengan cerita & angka proyek yang sebenarnya.
+      // DATA CONTOH — ganti dengan cerita & durasi proyek yang sebenarnya.
+      // Tambahkan results kalau angka hasilnya sudah terbukti.
       client: "HIMASTAT FMIPA Unhas",
       duration: t("5 minggu", "5 weeks"),
       scope: t(
@@ -430,22 +390,6 @@ export const work = [
           "A simple CMS so new committee members can update content themselves."
         ),
       ],
-      results: [
-        {
-          value: t("1 tempat", "1 place"),
-          label: t(
-            "untuk semua informasi himpunan",
-            "for all association information"
-          ),
-        },
-        {
-          value: "0",
-          label: t(
-            "ketergantungan ke developer untuk update konten",
-            "reliance on developers for content updates"
-          ),
-        },
-      ],
     },
   },
   {
@@ -461,7 +405,8 @@ export const work = [
     github: "",
     live: "",
     caseStudy: {
-      // DATA CONTOH — ganti dengan cerita & angka proyek yang sebenarnya.
+      // DATA CONTOH — ganti dengan cerita & durasi proyek yang sebenarnya.
+      // Tambahkan results kalau angka hasilnya sudah terbukti.
       client: "Kupliq Cafe",
       duration: t("2 minggu", "2 weeks"),
       scope: t(
@@ -489,26 +434,6 @@ export const work = [
           "Panel sederhana untuk mengubah harga dan menandai menu yang habis.",
           "A simple panel for changing prices and marking items as sold out."
         ),
-      ],
-      results: [
-        {
-          value: "−60%",
-          label: t("pertanyaan berulang lewat DM", "repeat questions by DM"),
-        },
-        {
-          value: t("< 1 dtk", "< 1 s"),
-          label: t(
-            "menu terbuka setelah scan QR",
-            "to open the menu after scanning the QR code"
-          ),
-        },
-        {
-          value: t("5 menit", "5 minutes"),
-          label: t(
-            "untuk memperbarui menu & harga",
-            "to update the menu and prices"
-          ),
-        },
       ],
     },
   },
@@ -611,8 +536,10 @@ export const work = [
  * ── KLIEN & TESTIMONI ────────────────────────────────────────────────────────
  * logos  → file di public/Logo/ (WebP, ruang kosong di sekelilingnya dipotong).
  *          `scale` opsional untuk menyamakan ukuran visual logo (default 1).
- * testimonials → CONTOH SAJA. Ganti dengan kutipan asli dari klien
- *          (dengan izin mereka) sebelum website dirilis.
+ * testimonials → hanya kutipan asli, dengan izin klien. Selama kosong, slider
+ *          testimoni tidak tampil. Format:
+ *          { quote: t("...", "..."), company: "Nama Klien", logo: "/Logo/x.webp" }
+ *          name & role opsional.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 export const clients = {
@@ -624,56 +551,7 @@ export const clients = {
     { name: "Kupliq Cafe", src: "/Logo/kupliq.webp", scale: 1.25 },
     { name: "PT Pusat Karya Kreatif", src: "/Logo/pusatrayakreatif.webp" },
   ],
-  testimonials: [
-    {
-      quote: t(
-        "Website baru membuat calon pembeli bisa melihat unit dan booking test drive langsung. Tim sales jadi lebih mudah menindaklanjuti leads.",
-        "With the new website, prospective buyers can browse models and book a test drive right away. It's now easier for our sales team to follow up on leads."
-      ),
-      company: "Geely Makassar",
-      logo: "/Logo/geely.webp",
-    },
-    {
-      quote: t(
-        "Sistem CAT-nya terasa seperti ujian sungguhan. Prosesnya rapi, demo rutin, dan setiap masukan kami cepat dikerjakan.",
-        "The CAT system feels like the real exam. The process was well organized, with regular demos, and all our feedback was handled quickly."
-      ),
-      company: "Sobat Edukasi",
-      logo: "/Logo/sobat.webp",
-    },
-    {
-      quote: t(
-        "Informasi himpunan sekarang terpusat di satu tempat. Pengurus baru pun bisa memperbarui konten tanpa kesulitan.",
-        "Our association's information is now all in one place. Even new committee members can update the content without difficulty."
-      ),
-      company: "HIMASTAT FMIPA Unhas",
-      logo: "/Logo/himastat.webp",
-    },
-    {
-      quote: t(
-        "Toko online kami lebih efisien dan mempermudah proses penjualan. Pengerjaannya tepat waktu.",
-        "Our online store is more efficient and makes the sales process easier. The work was delivered on time."
-      ),
-      company: "Ataya Shop",
-      logo: "/Logo/ataya.webp",
-    },
-    {
-      quote: t(
-        "Pelanggan tinggal scan QR di meja untuk lihat menu, dan kami bisa ganti harga sendiri kapan saja. DM yang tanya menu jadi jauh berkurang.",
-        "Customers just scan the QR code at their table to see the menu, and we can change prices ourselves anytime. We get far fewer DMs asking about the menu."
-      ),
-      company: "Kupliq Cafe",
-      logo: "/Logo/kupliq.webp",
-    },
-    {
-      quote: t(
-        "Aplikasinya stabil dan pembayaran lewat Google Play berjalan lancar. Fitur koin dan referral membantu kami menjaga pengguna tetap aktif.",
-        "The app is stable and payments through Google Play run smoothly. The coin and referral features help us keep users active."
-      ),
-      company: "PT Pusat Karya Kreatif",
-      logo: "/Logo/pusatrayakreatif.webp",
-    },
-  ],
+  testimonials: [],
 };
 
 export const process = [
