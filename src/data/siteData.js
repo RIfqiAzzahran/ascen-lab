@@ -616,7 +616,9 @@ export const product = {
 /*
  * ── KLIEN & TESTIMONI ────────────────────────────────────────────────────────
  * logos  → file di public/Logo/ (WebP, ruang kosong di sekelilingnya dipotong).
+ *          Latarnya harus transparan karena logo tampil tanpa kotak.
  *          `scale` opsional untuk menyamakan ukuran visual logo (default 1).
+ *          `invertOnDark` untuk logo yang hitam, supaya terbaca di tema gelap.
  * testimonials → hanya kutipan asli, dengan izin klien. Selama kosong, slider
  *          testimoni tidak tampil. Format:
  *          { quote: t("...", "..."), company: "Nama Klien", logo: "/Logo/x.webp" }
@@ -625,12 +627,12 @@ export const product = {
  */
 export const clients = {
   logos: [
-    { name: "Geely Makassar", src: "/Logo/geely.webp" },
+    { name: "Geely Makassar", src: "/Logo/geely.webp", scale: 1.35, invertOnDark: true },
     { name: "Sobat Edukasi", src: "/Logo/sobat.webp" },
     { name: "HIMASTAT FMIPA Unhas", src: "/Logo/himastat.webp" },
-    { name: "Ataya Shop", src: "/Logo/ataya.webp" },
-    { name: "Kupliq Cafe", src: "/Logo/kupliq.webp", scale: 1.25 },
-    { name: "PT Pusat Karya Kreatif", src: "/Logo/pusatrayakreatif.webp" },
+    { name: "Ataya Shop", src: "/Logo/ataya.webp", invertOnDark: true },
+    { name: "Kupliq Cafe", src: "/Logo/kupliq.webp", invertOnDark: true },
+    { name: "PT Pusat Karya Kreatif", src: "/Logo/pusatrayakreatif.webp", scale: 2.1 },
   ],
   testimonials: [],
 };

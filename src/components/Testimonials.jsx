@@ -1,3 +1,4 @@
+import LogoRing from "./LogoRing";
 import { clients } from "../data/siteData";
 import { t } from "../i18n";
 import {
@@ -14,13 +15,13 @@ import {
  * selalu lebih lebar dari layar, lalu grup itu digandakan. Track digeser
  * tepat 50% (satu grup), jadi loop-nya mulus tanpa lompatan.
  */
-function Marquee({ items, renderItem, direction, duration, repeat = 1 }) {
+function Marquee({ items, renderItem, duration, repeat = 1 }) {
   const group = Array.from({ length: repeat }, () => items).flat();
 
   return (
     <div className="marquee">
       <div
-        className={`marquee-track marquee-${direction}`}
+        className="marquee-track"
         style={{ "--marquee-duration": `${duration}s` }}
       >
         {[0, 1].map((copy) => (
@@ -44,20 +45,19 @@ export default function Testimonials() {
 
   return (
     <section id="clients" style={section} data-reveal-stagger>
-      <p style={sectionLabel}>03 / {t("Klien", "Clients")}</p>
+      <p style={sectionLabel}>03 / {t("Mitra", "Partners")}</p>
       <h2 style={sectionTitle}>
         {hasTestimonials
           ? t("Apa kata mereka", "What they say")
-          : t("Dipercaya oleh", "Trusted by")}
+          : t("Klien & mitra", "Clients & partners")}
       </h2>
       <p style={sectionIntro}>
         {t(
-          "Bisnis dan organisasi yang sudah mempercayakan produk digitalnya kepada kami.",
-          "Businesses and organizations that have trusted us with their digital products."
+          "Berbagai tim dan pemilik usaha yang berkolaborasi membangun produk digital bersama kami.",
+          "Teams and business owners who build digital products together with us."
         )}
       </p>
 
-      {/* Dipercaya oleh — bergerak ke kanan */}
       <div style={{ marginBottom: hasTestimonials ? "2.5rem" : 0 }}>
         {hasTestimonials && (
           <p
@@ -70,32 +70,16 @@ export default function Testimonials() {
               marginBottom: "1rem",
             }}
           >
-            {t("Dipercaya oleh", "Trusted by")}
+            {t("Klien & mitra", "Clients & partners")}
           </p>
         )}
-        <Marquee
-          items={logos}
-          direction="right"
-          duration={30}
-          repeat={3}
-          renderItem={(logo, key) => (
-            <div key={key} className="logo-tile" title={logo.name}>
-              <img
-                src={logo.src}
-                alt={logo.name}
-                loading="lazy"
-                style={{ transform: `scale(${logo.scale ?? 1})` }}
-              />
-            </div>
-          )}
-        />
+        <LogoRing logos={logos} />
       </div>
 
       {/* Testimoni — bergerak ke kiri */}
       {hasTestimonials && (
         <Marquee
           items={testimonials}
-          direction="left"
           duration={45}
           repeat={2}
           renderItem={(item, key) => (

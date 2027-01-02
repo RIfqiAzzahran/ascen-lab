@@ -12,7 +12,7 @@ const HOME = pathFor(lang, "home");
 const SECTIONS = [
   { id: "about", label: "Studio" },
   { id: "services", label: t("Layanan", "Services") },
-  { id: "clients", label: t("Klien", "Clients") },
+  { id: "clients", label: t("Mitra", "Partners") },
   { id: "process", label: t("Proses", "Process") },
   { id: "pricing", label: t("Harga", "Pricing") },
   { id: "faq", label: "FAQ" },
