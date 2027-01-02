@@ -91,7 +91,7 @@ export default function Contact() {
 
   return (
     <section id="contact" style={section} data-reveal-stagger>
-      <p style={sectionLabel}>08 / {t("Kontak", "Contact")}</p>
+      <p style={sectionLabel}>07 / {t("Kontak", "Contact")}</p>
       <h2 style={sectionTitle}>
         {t("Diskusikan proyek Anda", "Let's discuss your project")}
       </h2>

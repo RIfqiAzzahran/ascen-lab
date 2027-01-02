@@ -175,11 +175,24 @@ export const services = [
   },
 ];
 
+/** Halaman daftar proyek. `description` juga dipakai di hasil pencarian. */
+export const projectsPage = {
+  title: t("Proyek yang sudah kami kerjakan", "Projects we have delivered"),
+  description: t(
+    "Website, aplikasi, dan sistem yang kami kerjakan dari desain sampai produksi.",
+    "Websites, apps, and systems we have taken from design to production."
+  ),
+};
+
 /*
  * ── FORMAT PROYEK ────────────────────────────────────────────────────────────
  * Salin blok di bawah ini untuk setiap proyek. Timpa contoh yang ada.
+ * Halaman detail dan sitemap-nya dibuat otomatis saat build.
  *
  * {
+ *   slug: "nama-proyek",              // wajib — alamat halaman detail, unik:
+ *                                     //   /proyek/nama-proyek/. Jangan diubah
+ *                                     //   setelah online, supaya link tidak mati
  *   name: "Nama Proyek",              // wajib — judul yang tampil
  *   category: "E-commerce",           // wajib — label singkat, 1–2 kata
  *   year: "2025",                     // wajib — tahun rilis
@@ -193,12 +206,12 @@ export const services = [
  *                                     //   biarkan "" → tampil placeholder inisial
  *   github: "https://github.com/...", // opsional — hapus/kosongkan jika privat
  *   live: "https://...",              // opsional — hapus/kosongkan jika belum rilis
- *   caseStudy: { ... },               // wajib — isi tombol "Lihat studi kasus"
+ *   caseStudy: { ... },               // wajib — isi halaman detail
  * }
  *
  * caseStudy (lihat contoh di proyek Geely). client, duration, dan results
  * boleh dikosongkan; client yang kosong memakai client milik proyek:
- *   client, duration, scope  → ringkasan singkat di bagian atas
+ *   client, duration, scope  → ringkasan di bawah gambar
  *   challenge                → masalah klien sebelum proyek, 1 paragraf
  *   solution                 → daftar poin apa yang kami bangun
  *   results                  → 2–3 angka hasil: { value: "3×", label: "..." }
@@ -206,8 +219,9 @@ export const services = [
  * Urutan di array = urutan tampil di halaman (paling atas tampil pertama).
  * ─────────────────────────────────────────────────────────────────────────────
  */
-export const work = [
+export const projects = [
   {
+    slug: "geely-makassar",
     name: "Geely Ricklean Group Makassar",
     category: t(
       "Company Profile & Lead Tracking",
@@ -256,6 +270,7 @@ export const work = [
     },
   },
   {
+    slug: "hris",
     name: "HRIS (Human Resource Information System) Application",
     category: "Web Application",
     year: "2026",
@@ -304,6 +319,7 @@ export const work = [
     },
   },
   {
+    slug: "sobat-edukasi",
     name: "Sobat Edukasi",
     category: "Web Application",
     year: "2026",
@@ -349,6 +365,7 @@ export const work = [
     },
   },
   {
+    slug: "himastat",
     name: t(
       "HIMASTAT (Himpunan Mahasiswa Statistika)",
       "HIMASTAT (Statistics Student Association)"
@@ -393,6 +410,7 @@ export const work = [
     },
   },
   {
+    slug: "kupliq-cafe",
     name: "Kupliq Cafe",
     category: "Web Application",
     year: "2025",
@@ -438,6 +456,7 @@ export const work = [
     },
   },
   {
+    slug: "ataya-shop",
     name: "ATAYA SHOP",
     category: "Web Application",
     year: "2025",
@@ -483,6 +502,7 @@ export const work = [
     },
   },
   {
+    slug: "rahabox",
     name: "RAHABOX",
     category: "Android Application",
     year: "2026",
@@ -531,6 +551,67 @@ export const work = [
     },
   },
 ];
+
+/*
+ * ── PRODUK ───────────────────────────────────────────────────────────────────
+ * Produk milik ASCEN LABS sendiri, tampil di /reguma/ sebagai "segera hadir".
+ * Fiturnya diambil dari aplikasinya. Jangan tulis harga atau tanggal rilis
+ * sebelum dipastikan.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+export const product = {
+  name: "Reguma",
+  logo: "/reguma.svg",
+  title: t("HRIS untuk perusahaan Indonesia", "HRIS for Indonesian companies"),
+  description: t(
+    "Reguma menyatukan data karyawan, absensi, cuti, dan penggajian dalam satu aplikasi. Saat ini masih kami kembangkan dan belum dibuka untuk umum.",
+    "Reguma brings employee records, attendance, leave, and payroll into one app. It is still in development and not open to the public yet."
+  ),
+  features: [
+    {
+      title: t("Data karyawan", "Employee records"),
+      description: t(
+        "Profil, kontrak, dan dokumen karyawan di satu tempat. Data awal bisa diimpor dari Excel.",
+        "Employee profiles, contracts, and documents in one place. Existing data can be imported from Excel."
+      ),
+    },
+    {
+      title: t("Absensi dan shift", "Attendance and shifts"),
+      description: t(
+        "Absen dari HP dengan lokasi GPS dan foto, mengikuti jadwal kerja atau shift.",
+        "Clock in from a phone with GPS location and a photo, based on work schedules or shifts."
+      ),
+    },
+    {
+      title: t("Cuti dan persetujuan", "Leave and approvals"),
+      description: t(
+        "Pengajuan cuti, izin, dan koreksi absensi dengan persetujuan bertingkat.",
+        "Leave, time-off, and attendance correction requests with multi-level approval."
+      ),
+    },
+    {
+      title: t("Penggajian", "Payroll"),
+      description: t(
+        "Gaji, lembur, THR, PPh 21, dan BPJS, lengkap dengan slip gaji PDF dan file transfer bank.",
+        "Salaries, overtime, holiday allowance (THR), income tax (PPh 21), and BPJS, with PDF payslips and bank transfer files."
+      ),
+    },
+    {
+      title: t("Portal karyawan", "Employee portal"),
+      description: t(
+        "Karyawan membuka profil, absensi, cuti, dan slip gajinya sendiri.",
+        "Employees can view their own profile, attendance, leave, and payslips."
+      ),
+    },
+    {
+      title: t("Data terpisah", "Separate data"),
+      description: t(
+        "Setiap perusahaan punya database sendiri. Nomor KTP, NPWP, rekening, dan gaji pokok disimpan terenkripsi.",
+        "Every company has its own database. ID, tax, and bank account numbers and base salaries are stored encrypted."
+      ),
+    },
+  ],
+};
 
 /*
  * ── KLIEN & TESTIMONI ────────────────────────────────────────────────────────

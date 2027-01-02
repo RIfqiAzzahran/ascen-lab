@@ -44,7 +44,7 @@ export default function Testimonials() {
 
   return (
     <section id="clients" style={section} data-reveal-stagger>
-      <p style={sectionLabel}>04 / {t("Klien", "Clients")}</p>
+      <p style={sectionLabel}>03 / {t("Klien", "Clients")}</p>
       <h2 style={sectionTitle}>
         {hasTestimonials
           ? t("Apa kata mereka", "What they say")

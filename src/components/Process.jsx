@@ -12,7 +12,7 @@ import {
 export default function Process() {
   return (
     <section id="process" style={section} data-reveal-stagger>
-      <p style={sectionLabel}>05 / {t("Proses", "Process")}</p>
+      <p style={sectionLabel}>04 / {t("Proses", "Process")}</p>
       <h2 style={sectionTitle}>{t("Cara kami bekerja", "How we work")}</h2>
       <p style={sectionIntro}>
         {t(

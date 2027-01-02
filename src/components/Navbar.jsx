@@ -2,21 +2,47 @@ import { useState, useEffect } from "react";
 import Logo from "./Logo";
 import LanguageSwitch from "./LanguageSwitch";
 import ThemeToggle from "./ThemeToggle";
-import { t } from "../i18n";
+import { lang, t } from "../i18n";
+import { pathFor } from "../routes";
 import { colors, mono } from "../theme";
 
-// Urutannya sama dengan nomor section di halaman (01 Studio s.d. 07 FAQ).
-const LINKS = [
+const HOME = pathFor(lang, "home");
+
+// Section di beranda. Urutannya sama dengan nomor section (01 Studio s.d. 06 FAQ).
+const SECTIONS = [
   { id: "about", label: "Studio" },
   { id: "services", label: t("Layanan", "Services") },
-  { id: "work", label: t("Karya", "Work") },
   { id: "clients", label: t("Klien", "Clients") },
   { id: "process", label: t("Proses", "Process") },
   { id: "pricing", label: t("Harga", "Pricing") },
   { id: "faq", label: "FAQ" },
+].map((link, i) => ({
+  ...link,
+  href: `${HOME}#${link.id}`,
+  marker: String(i + 1).padStart(2, "0"),
+}));
+
+// Halaman tersendiri. `pages` = halaman yang membuat link ini aktif.
+const PAGES = [
+  {
+    id: "projects",
+    label: t("Proyek", "Projects"),
+    href: pathFor(lang, "projects"),
+    pages: ["projects", "project"],
+    marker: "→",
+  },
+  {
+    id: "product",
+    label: t("Produk", "Product"),
+    href: pathFor(lang, "product"),
+    pages: ["product"],
+    marker: "→",
+  },
 ];
 
-export default function Navbar() {
+const LINKS = [...SECTIONS, ...PAGES];
+
+export default function Navbar({ route }) {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -52,7 +78,7 @@ export default function Navbar() {
     if (!menuOpen) return;
 
     const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
-    const onResize = () => window.innerWidth > 980 && setMenuOpen(false);
+    const onResize = () => window.innerWidth > 1080 && setMenuOpen(false);
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
@@ -61,10 +87,17 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
-  const scrollTo = (id) => {
+  // Di beranda cukup menggulir; dari halaman lain link-nya membuka beranda.
+  const scrollTo = (id) => (e) => {
     setMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: "smooth" });
   };
+
+  const isActive = (link) =>
+    link.pages ? link.pages.includes(route.page) : active === link.id;
 
   const solid = scrolled || menuOpen;
 
@@ -88,19 +121,13 @@ export default function Navbar() {
         justifyContent: "space-between",
       }}
     >
-      <button
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        style={{
-          background: "none",
-          border: "none",
-          padding: 0,
-          cursor: "pointer",
-          fontFamily: "inherit",
-        }}
-        aria-label={t("ASCEN LABS, kembali ke atas", "ASCEN LABS, back to top")}
+      <a
+        href={HOME}
+        onClick={scrollTo("hero")}
+        aria-label={t("ASCEN LABS, ke beranda", "ASCEN LABS, go to home page")}
       >
         <Logo />
-      </button>
+      </a>
 
       <div
         style={{
@@ -121,32 +148,27 @@ export default function Navbar() {
         >
           {LINKS.map((link) => (
             <li key={link.id}>
-              <button
-                onClick={() => scrollTo(link.id)}
-                className={active === link.id ? "nav-link is-active" : "nav-link"}
-                aria-current={active === link.id ? "true" : undefined}
-                style={{
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  fontSize: "13px",
-                  padding: 0,
-                  fontFamily: "inherit",
-                }}
+              <a
+                href={link.href}
+                onClick={scrollTo(link.id)}
+                className={isActive(link) ? "nav-link is-active" : "nav-link"}
+                aria-current={isActive(link) ? "true" : undefined}
+                style={{ fontSize: "13px", textDecoration: "none" }}
               >
                 {link.label}
-              </button>
+              </a>
             </li>
           ))}
         </ul>
 
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <LanguageSwitch section={active} />
+          <LanguageSwitch route={route} section={active} />
           <ThemeToggle />
         </div>
 
-        <button
-          onClick={() => scrollTo("contact")}
+        <a
+          href={`${HOME}#contact`}
+          onClick={scrollTo("contact")}
           className="nav-cta"
           style={{
             fontFamily: mono,
@@ -155,9 +177,9 @@ export default function Navbar() {
             padding: "8px 14px",
             background: colors.text,
             color: colors.bg,
-            border: "none",
             borderRadius: "7px",
-            cursor: "pointer",
+            textDecoration: "none",
+            whiteSpace: "nowrap",
             fontWeight: 500,
             transition: "opacity 0.15s",
           }}
@@ -165,7 +187,7 @@ export default function Navbar() {
           onMouseOut={(e) => (e.currentTarget.style.opacity = "1")}
         >
           {t("MULAI PROYEK", "START A PROJECT")}
-        </button>
+        </a>
 
         <button
           className="nav-menu-button"
@@ -192,25 +214,37 @@ export default function Navbar() {
         <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
           {LINKS.map((link, i) => (
             <li key={link.id} style={{ "--i": i }}>
-              <button
-                onClick={() => scrollTo(link.id)}
+              <a
+                href={link.href}
+                onClick={scrollTo(link.id)}
                 className={
-                  active === link.id ? "mobile-link is-active" : "mobile-link"
+                  isActive(link) ? "mobile-link is-active" : "mobile-link"
                 }
-                aria-current={active === link.id ? "true" : undefined}
+                aria-current={isActive(link) ? "true" : undefined}
               >
-                <span style={{ fontFamily: mono, fontSize: "11px", color: colors.textDim }}>
-                  {String(i + 1).padStart(2, "0")}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    fontFamily: mono,
+                    fontSize: "11px",
+                    color: colors.textDim,
+                    minWidth: "14px",
+                  }}
+                >
+                  {link.marker}
                 </span>
                 {link.label}
-              </button>
+              </a>
             </li>
           ))}
         </ul>
-        <button
-          onClick={() => scrollTo("contact")}
+        <a
+          href={`${HOME}#contact`}
+          onClick={scrollTo("contact")}
           style={{
-            width: "100%",
+            display: "block",
+            textAlign: "center",
+            textDecoration: "none",
             marginTop: "1rem",
             fontFamily: mono,
             fontSize: "12px",
@@ -218,14 +252,12 @@ export default function Navbar() {
             padding: "13px 14px",
             background: colors.text,
             color: colors.bg,
-            border: "none",
             borderRadius: "8px",
-            cursor: "pointer",
             fontWeight: 500,
           }}
         >
           {t("MULAI PROYEK", "START A PROJECT")} →
-        </button>
+        </a>
       </div>
     </nav>
   );

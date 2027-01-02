@@ -84,7 +84,7 @@ export default function Pricing() {
 
   return (
     <section id="pricing" style={section} data-reveal-stagger>
-      <p style={sectionLabel}>06 / {t("Harga", "Pricing")}</p>
+      <p style={sectionLabel}>05 / {t("Harga", "Pricing")}</p>
       <h2 style={sectionTitle}>
         {t(
           "Harga mengikuti fitur yang Anda butuhkan",

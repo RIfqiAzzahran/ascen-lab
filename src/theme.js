@@ -41,6 +41,17 @@ export const sectionTitle = {
   marginBottom: "0.75rem",
 };
 
+// Halaman selain beranda: ruang ekstra di atas untuk navbar yang melayang.
+export const pageSection = { ...section, paddingTop: "136px" };
+
+export const pageTitle = {
+  ...sectionTitle,
+  fontSize: "clamp(30px, 5vw, 46px)",
+  lineHeight: 1.12,
+  letterSpacing: "-0.04em",
+  marginBottom: "1rem",
+};
+
 export const sectionIntro = {
   fontSize: "14px",
   color: colors.textMuted,

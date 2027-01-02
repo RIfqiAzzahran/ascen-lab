@@ -1,35 +1,33 @@
 import { useEffect } from "react";
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Services from "./components/Services";
-import Work from "./components/Work";
-import Testimonials from "./components/Testimonials";
-import Process from "./components/Process";
-import Pricing from "./components/Pricing";
-import Faq from "./components/Faq";
-import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import FloatingActions from "./components/FloatingActions";
+import Home from "./pages/Home";
+import Projects from "./pages/Projects";
+import ProjectDetail from "./pages/ProjectDetail";
+import Product from "./pages/Product";
+import { lang } from "./i18n";
+import { matchRoute } from "./routes";
 import { colors } from "./theme";
 import useReveal from "./hooks/useReveal";
 
-const divider = (
-  <hr
-    style={{
-      border: "none",
-      borderTop: `1px solid ${colors.border}`,
-      maxWidth: "1000px",
-      margin: "0 auto",
-    }}
-  />
-);
+const PAGES = {
+  home: Home,
+  projects: Projects,
+  project: ProjectDetail,
+  product: Product,
+};
+
+// Pindah halaman selalu memuat ulang, jadi cukup dibaca sekali.
+const route = matchRoute(lang, window.location.pathname);
+const Page = PAGES[route.page];
 
 export default function App() {
   useReveal();
 
-  // Setelah ganti bahasa, kembali ke section yang tadi dibaca (lihat
-  // LanguageSwitch). Hash dihapus supaya refresh tidak melompat ke sana lagi.
+  // Link dari halaman lain atau ganti bahasa membawa section tujuan di hash
+  // (lihat Navbar & LanguageSwitch). Hash dihapus supaya refresh tidak
+  // melompat ke sana lagi.
   useEffect(() => {
     const id = window.location.hash.slice(1);
     if (!id) return;
@@ -40,24 +38,9 @@ export default function App() {
 
   return (
     <div style={{ background: colors.bg, minHeight: "100vh" }}>
-      <Navbar />
+      <Navbar route={route} />
       <main>
-        <Hero />
-        <About />
-        {divider}
-        <Services />
-        {divider}
-        <Work />
-        {divider}
-        <Testimonials />
-        {divider}
-        <Process />
-        {divider}
-        <Pricing />
-        {divider}
-        <Faq />
-        {divider}
-        <Contact />
+        <Page slug={route.slug} />
       </main>
       <Footer />
       <FloatingActions />

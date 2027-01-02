@@ -23,7 +23,7 @@ export default function Faq() {
 
   return (
     <section id="faq" style={section} data-reveal-stagger>
-      <p style={sectionLabel}>07 / FAQ</p>
+      <p style={sectionLabel}>06 / FAQ</p>
       <h2 style={sectionTitle}>
         {t("Pertanyaan yang sering diajukan", "Frequently asked questions")}
       </h2>

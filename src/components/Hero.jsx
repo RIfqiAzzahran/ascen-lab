@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { brand } from "../data/siteData";
-import { t } from "../i18n";
+import { lang, t } from "../i18n";
+import { pathFor } from "../routes";
 import { colors, mono } from "../theme";
 
 const LINES = brand.headline;
@@ -166,25 +167,23 @@ export default function Hero() {
             ...fadeStyle(3),
           }}
         >
-          <button
-            onClick={() => scrollTo("work")}
+          <a
+            href={pathFor(lang, "projects")}
             style={{
               fontSize: "13px",
               padding: "11px 20px",
               background: colors.text,
               color: colors.bg,
-              border: "none",
               borderRadius: "8px",
-              cursor: "pointer",
-              fontFamily: "inherit",
+              textDecoration: "none",
               fontWeight: 500,
               transition: "opacity 0.15s",
             }}
             onMouseOver={(e) => (e.currentTarget.style.opacity = "0.82")}
             onMouseOut={(e) => (e.currentTarget.style.opacity = "1")}
           >
-            {t("Lihat karya kami", "See our work")}
-          </button>
+            {t("Lihat proyek kami", "See our projects")}
+          </a>
           <button
             onClick={() => scrollTo("contact")}
             style={{
